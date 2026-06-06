@@ -1,0 +1,12 @@
+{
+  "approvals": [],
+  "rejects": [],
+  "expired": [
+    {
+      "file": "test.md",
+      "action": "delete_file",
+      "expired_at": "2026-03-26T14:45:16.720419",
+      "reason": "Time limit exceeded"
+    }
+  ]
+}

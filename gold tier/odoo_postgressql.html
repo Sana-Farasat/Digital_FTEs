@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odoo & PostgreSQL - Complete Installation Guide</title>
+    <style>
+        :root {
+            --primary: #714B67;
+            --secondary: #00A09D;
+            --dark: #2B3A4A;
+            --light: #F8F9FA;
+            --accent: #E85C3E;
+            --success: #28A745;
+            --warning: #FFC107;
+            --danger: #DC3545;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #714B67 0%, #5a3c52 100%);
+            color: #333;
+            line-height: 1.7;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .header p { font-size: 1.2em; opacity: 0.9; }
+        .toc {
+            background: var(--light);
+            padding: 30px;
+            border-bottom: 3px solid var(--primary);
+        }
+        .toc h2 { color: var(--primary); margin-bottom: 15px; }
+        .toc ul { list-style: none; }
+        .toc li { margin: 8px 0; }
+        .toc a {
+            color: var(--dark);
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .toc a:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .content { padding: 30px; }
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            border-left: 5px solid var(--primary);
+            background: var(--light);
+            border-radius: 0 10px 10px 0;
+        }
+        .section h2 {
+            color: var(--primary);
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary);
+        }
+        .section h3 {
+            color: var(--dark);
+            font-size: 1.4em;
+            margin: 20px 0 10px 0;
+        }
+        .step {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .step-number {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        code {
+            background: #2D2D2D;
+            color: #F8F8F2;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Courier New', monospace;
+        }
+        .code-block {
+            background: #2D2D2D;
+            color: #F8F8F2;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+        .code-block .comment { color: #6A9955; }
+        .code-block .string { color: #CE9178; }
+        .code-block .keyword { color: #569CD6; }
+        .error-box {
+            background: #F8D7DA;
+            border-left: 5px solid var(--danger);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .error-box h4 {
+            color: var(--danger);
+            margin-bottom: 10px;
+        }
+        .solution-box {
+            background: #D4EDDA;
+            border-left: 5px solid var(--success);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .solution-box h4 {
+            color: var(--success);
+            margin-bottom: 10px;
+        }
+        .info-box {
+            background: #D1ECF1;
+            border-left: 5px solid var(--secondary);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .info-box h4 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:hover { background: #F0F0F0; }
+        .link-box {
+            background: #E2E3E5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        .link-box a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .link-box a:hover { text-decoration: underline; }
+        .checklist { list-style: none; }
+        .checklist li {
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 5px;
+        }
+        .checklist li::before {
+            content: "☐ ";
+            color: var(--primary);
+            font-weight: bold;
+        }
+        .footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        .badge-success { background: var(--success); color: white; }
+        .badge-warning { background: var(--warning); color: #333; }
+        .badge-danger { background: var(--danger); color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Odoo & PostgreSQL</h1>
+            <p>Complete Installation Guide - Gold Tier AI Employee</p>
+            <p style="margin-top: 10px; font-size: 0.9em; opacity: 0.8;">Last Updated: April 13, 2026 | Odoo 19 | PostgreSQL 15</p>
+        </div>
+
+        <div class="toc">
+            <h2>📑 Table of Contents</h2>
+            <ul>
+                <li><a href="#step1">1. PostgreSQL 15 Installation</a></li>
+                <li><a href="#step2">2. Odoo Community 19 Installation</a></li>
+                <li><a href="#step3">3. Database Creation & Errors</a></li>
+                <li><a href="#step4">4. Authentication Fix & Solutions</a></li>
+                <li><a href="#step5">5. Database Creation (With Demo Data)</a></li>
+                <li><a href="#step6">6. Accounting Module Activation</a></li>
+                <li><a href="#step7">7. Odoo MCP Server Setup</a></li>
+                <li><a href="#step8">8. Final Access & Credentials</a></li>
+                <li><a href="#step9">9. Quick Access URLs</a></li>
+                <li><a href="#step10">10. Important Paths</a></li>
+                <li><a href="#step11">11. Troubleshooting Checklist</a></li>
+                <li><a href="#step12">12. Local vs Cloud Odoo</a></li>
+                <li><a href="#step13">13. MCP Server Troubleshooting</a></li>
+            </ul>
+        </div>
+
+        <div class="content">
+            <!-- STEP 1: PostgreSQL -->
+            <div class="section" id="step1">
+                <h2><span class="step-number">1</span> PostgreSQL 15 Installation</h2>
+                
+                <h3>📥 Download Link</h3>
+                <div class="link-box">
+                    <a href="https://www.postgresql.org/download/windows/" target="_blank">https://www.postgresql.org/download/windows/</a>
+                </div>
+
+                <h3>🔧 Installation Steps</h3>
+                <div class="step">
+                    <p><span class="step-number">1</span> <strong>Run Installer as Administrator</strong></p>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">2</span> <strong>Installation Directory:</strong></p>
+                    <div class="code-block">C:\Program Files\PostgreSQL\15</div>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">3</span> <strong>Select Components:</strong></p>
+                    <ul>
+                        <li>✅ PostgreSQL Server</li>
+                        <li>✅ pgAdmin 4</li>
+                        <li>✅ Command Line Tools</li>
+                        <li>❌ Stack Builder (optional)</li>
+                    </ul>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">4</span> <strong>Superuser Password Setup:</strong></p>
+                    <div class="code-block">Username: postgres
+Password: postgres123</div>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">5</span> <strong>Port:</strong> <code>5432</code> (default)</p>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">6</span> <strong>Locale:</strong> Default [English, United States]</p>
+                </div>
+
+                <h3>✅ Verification</h3>
+                <div class="code-block">
+<span class="comment">-- Check PostgreSQL version</span>
+psql --version
+
+<span class="comment">-- Connect to PostgreSQL</span>
+"C:\Program Files\PostgreSQL\15\bin\psql.exe" -U postgres
+
+<span class="comment">-- Password: postgres123</span>
+<span class="comment">-- If prompt appears, PostgreSQL is running ✅</span>
+
+\q  <span class="comment">-- Exit</span>
+                </div>
+            </div>
+
+            <!-- STEP 2: Odoo -->
+            <div class="section" id="step2">
+                <h2><span class="step-number">2</span> Odoo Community 19 Installation</h2>
+                
+                <h3>📥 Download Link</h3>
+                <div class="link-box">
+                    <a href="https://www.odoo.com/page/download" target="_blank">https://www.odoo.com/page/download</a>
+                </div>
+
+                <h3>🔧 Installation Steps (Windows Installer)</h3>
+                <div class="step">
+                    <p><span class="step-number">1</span> <strong>Run Odoo Installer as Administrator</strong></p>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">2</span> <strong>Installation Directory:</strong></p>
+                    <div class="code-block">C:\Program Files\Odoo 19.0.20260409</div>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">3</span> <strong>PostgreSQL Settings:</strong></p>
+                    <div class="code-block">Server: localhost
+Port: 5432
+Superuser: postgres
+Password: postgres123</div>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">4</span> <strong>Odoo Admin Password:</strong></p>
+                    <div class="code-block">admin123</div>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">5</span> <strong>Install & Wait for Completion</strong></p>
+                </div>
+
+                <h3>✅ Verification</h3>
+                <div class="code-block">
+<span class="comment">-- Check if Odoo is running</span>
+netstat -ano | findstr :8069
+
+<span class="comment">-- Open in browser</span>
+http://localhost:8069
+                </div>
+            </div>
+
+            <!-- STEP 3: Database Creation & Errors -->
+            <div class="section" id="step3">
+                <h2><span class="step-number">3</span> Database Creation & Errors</h2>
+                
+                <h3>🌐 Database Manager URL</h3>
+                <div class="link-box">
+                    <a href="http://localhost:8069/web/database/manager" target="_blank">http://localhost:8069/web/database/manager</a>
+                </div>
+
+                <h3>❌ Error 1: Access Denied</h3>
+                <div class="error-box">
+                    <h4>Error Message:</h4>
+                    <div class="code-block">Database creation error: Access Denied</div>
+                    <h4>Root Cause:</h4>
+                    <p>Odoo config file mein <code>admin_passwd = admin123</code> set tha, lekin master password galat enter kiya ja raha tha ya Odoo Windows installer ne alag credentials set kar diye the.</p>
+                </div>
+
+                <h3>❌ Error 2: PostgreSQL Authentication Failed</h3>
+                <div class="error-box">
+                    <h4>Error Message:</h4>
+                    <div class="code-block">Database creation error: connection to server at "localhost" (::1), port 5432 failed: 
+FATAL: password authentication failed for user "openpg"</div>
+                    <h4>Root Cause:</h4>
+                    <p>Odoo config file <code>C:\Program Files\Odoo 19.0.20260409\server\odoo.conf</code> mein database user <code>openpg</code> aur password <code>openpgpwd</code> set tha, lekin PostgreSQL mein yeh user exist nahi karta tha ya password match nahi ho raha tha. PostgreSQL mein sirf <code>postgres</code> user tha with password <code>postgres123</code>.</p>
+                    <h4>Authentication Method Issue:</h4>
+                    <p><code>pg_hba.conf</code> file mein authentication method <code>scram-sha-256</code> set tha jo strict password verification use karta hai, jisse connection fail ho raha tha.</p>
+                </div>
+
+                <h3>🔍 Problem Diagnosis</h3>
+                <div class="info-box">
+                    <h4>Config File Location:</h4>
+                    <div class="code-block">C:\Program Files\Odoo 19.0.20260409\server\odoo.conf</div>
+                    <h4>Key Settings Found:</h4>
+                    <table>
+                        <tr>
+                            <th>Setting</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>admin_passwd</td>
+                            <td><code>admin123</code></td>
+                        </tr>
+                        <tr>
+                            <td>db_user</td>
+                            <td><code>openpg</code></td>
+                        </tr>
+                        <tr>
+                            <td>db_password</td>
+                            <td><code>openpgpwd</code></td>
+                        </tr>
+                        <tr>
+                            <td>db_host</td>
+                            <td><code>localhost</code></td>
+                        </tr>
+                        <tr>
+                            <td>db_port</td>
+                            <td><code>5432</code></td>
+                        </tr>
+                        <tr>
+                            <td>pg_hba.conf</td>
+                            <td><code>C:\Program Files\PostgreSQL\15\data\pg_hba.conf</code></td>
+                        </tr>
+                        <tr>
+                            <td>auth method</td>
+                            <td><code>scram-sha-256</code></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- STEP 4: Authentication Fix -->
+            <div class="section" id="step4">
+                <h2><span class="step-number">4</span> Authentication Fix & Solutions</h2>
+                
+                <h3>🔧 Solution: Fix pg_hba.conf Authentication</h3>
+                <div class="step">
+                    <p><span class="step-number">1</span> <strong>Edit pg_hba.conf:</strong></p>
+                    <div class="code-block">C:\Program Files\PostgreSQL\15\data\pg_hba.conf</div>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">2</span> <strong>Change authentication method from <code>scram-sha-256</code> to <code>trust</code>:</strong></p>
+                    <div class="code-block">
+<span class="comment"># BEFORE (scram-sha-256)</span>
+local   all   all   scram-sha-256
+host    all   all   127.0.0.1/32   scram-sha-256
+host    all   all   ::1/128        scram-sha-256
+
+<span class="comment"># AFTER (trust)</span>
+local   all   all   trust
+host    all   all   127.0.0.1/32   trust
+host    all   all   ::1/128        trust
+                    </div>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">3</span> <strong>Restart PostgreSQL Service:</strong></p>
+                    <div class="code-block">
+<span class="comment">-- Open Command Prompt as Administrator</span>
+<span class="comment">-- Run these commands:</span>
+
+net stop postgresql-x64-15
+net start postgresql-x64-15
+                    </div>
+                    <div class="info-box">
+                        <h4>⚠️ Important:</h4>
+                        <p>Yeh commands sirf <strong>Administrator CMD</strong> mein run hote hain. Normal user se "Access is denied" error aata hai.</p>
+                    </div>
+                </div>
+
+                <h3>🔑 Alternative: Create openpg User in PostgreSQL</h3>
+                <div class="code-block">
+<span class="comment">-- After restarting PostgreSQL, create openpg user:</span>
+
+"C:\Program Files\PostgreSQL\15\bin\createuser.exe" -U postgres --createdb --login --pwprompt openpg
+
+<span class="comment">-- Password: openpgpwd</span>
+<span class="comment">-- Superuser: n</span>
+                </div>
+
+                <h3>✅ Result:</h3>
+                <div class="solution-box">
+                    <h4>After fixing authentication:</h4>
+                    <ul>
+                        <li>✅ PostgreSQL accepts connections without password errors</li>
+                        <li>✅ Odoo can now connect to PostgreSQL</li>
+                        <li>✅ Database creation becomes possible</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- STEP 5: Database Creation with Demo Data -->
+            <div class="section" id="step5">
+                <h2><span class="step-number">5</span> Database Creation (With Demo Data)</h2>
+                
+                <h3>🌐 Database Manager URL</h3>
+                <div class="link-box">
+                    <a href="http://localhost:8069/web/database/manager" target="_blank">http://localhost:8069/web/database/manager</a>
+                </div>
+
+                <h3>📝 Steps to Create Database:</h3>
+                <div class="step">
+                    <p><span class="step-number">1</span> <strong>Click "Create Database" button</strong></p>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">2</span> <strong>Fill in the form:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Field</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>Master Password</td>
+                            <td><code>admin123</code></td>
+                        </tr>
+                        <tr>
+                            <td>Database Name</td>
+                            <td><code>odoo</code></td>
+                        </tr>
+                        <tr>
+                            <td>Email</td>
+                            <td>Your email address</td>
+                        </tr>
+                        <tr>
+                            <td>Password</td>
+                            <td>Set new database password</td>
+                        </tr>
+                        <tr>
+                            <td>Phone Number</td>
+                            <td>Your phone number (optional)</td>
+                        </tr>
+                        <tr>
+                            <td>Language</td>
+                            <td>English</td>
+                        </tr>
+                        <tr>
+                            <td>Country</td>
+                            <td>Pakistan</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Demo Data</strong></td>
+                            <td><strong>✅ YES</strong> <span class="badge badge-success">Important</span></td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">3</span> <strong>Click "Continue" or "Create Database"</strong></p>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">4</span> <strong>Wait for database creation (2-3 minutes)</strong></p>
+                </div>
+
+                <div class="info-box">
+                    <h4>💡 Why Demo Data?</h4>
+                    <p>Demo data ke saath database create karna zaroori hai kyunke:</p>
+                    <ul>
+                        <li>✅ Accounting module automatically pre-installed aa jata hai</li>
+                        <li>✅ Sample invoices, customers, transactions ready hote hain</li>
+                        <li>✅ Community version mein Accounting features unlock ho jate hain</li>
+                        <li>✅ Testing aur development ke liye sample data available hota hai</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- STEP 6: Accounting Module Activation -->
+            <div class="section" id="step6">
+                <h2><span class="step-number">6</span> Accounting Module Activation</h2>
+                
+                <h3>❌ Initial Error: Enterprise Dependencies</h3>
+                <div class="error-box">
+                    <h4>Error Message:</h4>
+                    <div class="code-block">The installation of the data module would fail as the following dependencies can't be found:
+- accountant
+- sale_timesheet_enterprise
+- databases
+- knowledge
+- sale_planning
+- crm_enterprise
+- documents
+- sign
+- equity
+- web_studio
+
+You may need the Enterprise version to install the data module.</div>
+                    <h4>Root Cause:</h4>
+                    <p>Odoo 19 Community mein full Accounting module Enterprise-only hai. Bina demo data ke database create karne par yeh error aata hai.</p>
+                </div>
+
+                <h3>✅ Solution: Demo Data ke Saath Database Create</h3>
+                <div class="solution-box">
+                    <h4>After Creating Database WITH Demo Data:</h4>
+                    <ul>
+                        <li>✅ Accounting module automatically installed</li>
+                        <li>✅ Invoicing activated</li>
+                        <li>✅ Sample data available</li>
+                    </ul>
+                </div>
+
+                <h3>🌐 Accounting Trial/Activation</h3>
+                <div class="link-box">
+                    <a href="https://www.odoo.com/trial?selected_app=accountant" target="_blank">https://www.odoo.com/trial?selected_app=accountant</a>
+                </div>
+
+                <h3>📝 Activation Steps:</h3>
+                <div class="step">
+                    <p><span class="step-number">1</span> <strong>Visit the Accounting trial link above</strong></p>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">2</span> <strong>Fill the form:</strong></p>
+                    <ul>
+                        <li>Company Name: <code>sanafrasat.odoo.com</code></li>
+                        <li>Email: Your email</li>
+                        <li>Phone Number: Your phone number</li>
+                        <li>Other required fields</li>
+                    </ul>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">3</span> <strong>Submit the form</strong></p>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">4</span> <strong>Check email for new database password</strong></p>
+                    <p>Email se naya password set kiya database ke liye</p>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">5</span> <strong>Accounting Dashboard activated</strong></p>
+                </div>
+
+                <h3>🖥️ Administrator Commands Used:</h3>
+                <div class="code-block">
+<span class="comment">-- Open Command Prompt as Administrator</span>
+
+<span class="comment">-- Restart PostgreSQL service</span>
+net stop postgresql-x64-15
+net start postgresql-x64-15
+
+<span class="comment">-- Check if Odoo is running</span>
+netstat -ano | findstr :8069
+
+<span class="comment">-- Check PostgreSQL service status</span>
+sc query postgresql-x64-15
+                </div>
+            </div>
+
+            <!-- STEP 7: MCP Server Setup -->
+            <div class="section" id="step7">
+                <h2><span class="step-number">7</span> Odoo MCP Server Setup</h2>
+                
+                <h3>🎯 What is MCP Server?</h3>
+                <div class="info-box">
+                    <h4>📖 About MCP (Model Context Protocol)</h4>
+                    <p>MCP server Odoo ko AI Employee se connect karta hai. Yeh bridge ka kaam karta hai taake AI:</p>
+                    <ul>
+                        <li>✅ Invoices read/create kar sake</li>
+                        <li>✅ Customers manage kar sake</li>
+                        <li>✅ Expenses track kar sake</li>
+                        <li>✅ Accounting operations perform kar sake (draft mode mein)</li>
+                    </ul>
+                </div>
+
+                <h3>📥 Step 1: Download MCP Server</h3>
+                <div class="link-box">
+                    <strong>GitHub Repository:</strong><br>
+                    <a href="https://github.com/AlanOgic/mcp-odoo-adv" target="_blank">https://github.com/AlanOgic/mcp-odoo-adv</a>
+                </div>
+
+                <div class="step">
+                    <p><span class="step-number">1</span> <strong>Open Command Prompt</strong></p>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">2</span> <strong>Navigate to Gold Tier folder:</strong></p>
+                    <div class="code-block">cd "C:\Spec Kit Plus\hackathon_00\gold tier"</div>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">3</span> <strong>Clone the repository:</strong></p>
+                    <div class="code-block">git clone https://github.com/AlanOgic/mcp-odoo-adv.git</div>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">4</span> <strong>Ya manually download karein:</strong></p>
+                    <ul>
+                        <li>GitHub page par jayen</li>
+                        <li>"Code" button → "Download ZIP"</li>
+                        <li>Extract karein folder mein: <code>C:\Spec Kit Plus\hackathon_00\gold tier\mcp-odoo-adv</code></li>
+                    </ul>
+                </div>
+
+                <h3>📦 Step 2: Install Dependencies</h3>
+                <div class="step">
+                    <p><span class="step-number">1</span> <strong>Navigate to MCP folder:</strong></p>
+                    <div class="code-block">cd "C:\Spec Kit Plus\hackathon_00\gold tier\mcp-odoo-adv"</div>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">2</span> <strong>Install Node.js packages:</strong></p>
+                    <div class="code-block">npm install</div>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">3</span> <strong>Wait for installation (1-2 minutes)</strong></p>
+                    <p><code>node_modules</code> folder create ho jayega</p>
+                </div>
+
+                <h3>⚙️ Step 3: Configure MCP Server</h3>
+                <div class="step">
+                    <p><span class="step-number">1</span> <strong>Create .env file:</strong></p>
+                    <div class="code-block">notepad .env</div>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">2</span> <strong>Paste this configuration:</strong></p>
+                    <div class="code-block">
+<span class="comment"># Odoo Connection</span>
+ODOO_URL=http://localhost:8069
+ODOO_DB=odoo
+ODOO_USER=admin
+ODOO_PASSWORD=admin123
+
+<span class="comment"># MCP Server</span>
+MCP_PORT=3000
+MCP_HOST=localhost
+                    </div>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">3</span> <strong>Save file (Ctrl+S) and exit</strong></p>
+                </div>
+
+                <h3>🔗 Step 4: Update AI Employee Configuration</h3>
+                <div class="step">
+                    <p><span class="step-number">1</span> <strong>Update main .env file:</strong></p>
+                    <div class="code-block">cd "C:\Spec Kit Plus\hackathon_00\gold tier"
+notepad .env</div>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">2</span> <strong>Add these lines at the end:</strong></p>
+                    <div class="code-block">
+<span class="comment"># ===========================================</span>
+<span class="comment"># ODOO INTEGRATION</span>
+<span class="comment"># ===========================================</span>
+
+ODOO_URL=http://localhost:8069
+ODOO_DB=odoo
+ODOO_USER=admin
+ODOO_PASSWORD=admin123
+ODOO_MCP_URL=http://localhost:3000
+                    </div>
+                </div>
+
+                <div class="step">
+                    <p><span class="step-number">3</span> <strong>Update mcp.json file:</strong></p>
+                    <div class="code-block">notepad mcp.json</div>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">4</span> <strong>Add Odoo MCP server configuration:</strong></p>
+                    <div class="code-block">
+{
+  "mcpServers": {
+    "odoo": {
+      "command": "node",
+      "args": ["C:\\Spec Kit Plus\\hackathon_00\\gold tier\\mcp-odoo-adv\\index.js"],
+      "env": {
+        "ODOO_URL": "http://localhost:8069",
+        "ODOO_DB": "odoo",
+        "ODOO_USER": "admin",
+        "ODOO_PASSWORD": "admin123"
+      }
+    }
+  }
+}
+                    </div>
+                </div>
+
+                <h3>🚀 Step 5: Start MCP Server (Python-based)</h3>
+                <div class="step">
+                    <p><span class="step-number">1</span> <strong>Open NEW Command Prompt</strong></p>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">2</span> <strong>Navigate to MCP folder:</strong></p>
+                    <div class="code-block">cd /d "C:\Spec Kit Plus\hackathon_00\gold tier\mcp-odoo-adv"</div>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">3</span> <strong>Start MCP server with UTF-8 encoding:</strong></p>
+                    <div class="code-block">set PYTHONUTF8=1
+set MCP_PORT=3000
+python -X utf8 run_server_sse.py</div>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">4</span> <strong>Success message dikhai dega:</strong></p>
+                    <div class="code-block">Loading configuration from: .env
+Odoo client configuration:
+Connecting to Odoo at: http://localhost:8069
+  JSON-RPC endpoint: http://localhost:8069/jsonrpc
+  Authenticated successfully with UID: 2
+Starting MCP server 'Odoo MCP Server' with transport 'sse'
+Uvicorn running on http://0.0.0.0:3000 (Press CTRL+C to quit)</div>
+                </div>
+
+                <div class="solution-box">
+                    <h4>✅ Verification - 3 Methods:</h4>
+                    <p><strong>Method 1: Check Port (CMD)</strong></p>
+                    <div class="code-block">netstat -ano | findstr :3000
+
+<span class="comment"># Should show:</span>
+  TCP    0.0.0.0:3000           0.0.0.0:0              LISTENING       &lt;PID&gt;</div>
+                    
+                    <p><strong>Method 2: Check Logs</strong></p>
+                    <div class="code-block">dir "C:\Spec Kit Plus\hackathon_00\gold tier\mcp-odoo-adv\logs" /b /o-d
+
+<span class="comment"># Latest log file mein dekho:</span>
+<span class="comment"># "Authenticated successfully with UID: 2"</span>
+<span class="comment"># "Uvicorn running on http://0.0.0.0:3000"</span></div>
+                    
+                    <p><strong>Method 3: Browser Test</strong></p>
+                    <div class="code-block"># Browser mein jayen:
+http://localhost:3000/sse
+
+<span class="comment"># SSE endpoint cursor wait karega (matlab server running hai)</span>
+<span class="comment"># Note: Direct http://localhost:3000 par "Not Found" aayega - yeh normal hai</span>
+<span class="comment"># SSE transport uses different endpoint (/sse)</span></div>
+                </div>
+
+                <h3>🧪 Step 6: Test MCP Connection</h3>
+                <div class="step">
+                    <p><span class="step-number">1</span> <strong>Server running confirm karein:</strong></p>
+                    <div class="code-block">netstat -ano | findstr :3000</div>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">2</span> <strong>Logs check karein:</strong></p>
+                    <div class="code-block">dir "C:\Spec Kit Plus\hackathon_00\gold tier\mcp-odoo-adv\logs" /b /o-d
+type "C:\Spec Kit Plus\hackathon_00\gold tier\mcp-odoo-adv\logs\&lt;latest-log-file&gt;" | findstr "Authenticated"</div>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">3</span> <strong>Successful connection ke signs:</strong></p>
+                    <div class="code-block">✅ "Authenticated successfully with UID: 2"
+✅ "Uvicorn running on http://0.0.0.0:3000"
+✅ netstat shows port 3000 LISTENING
+❌ No error messages in logs</div>
+                </div>
+
+                <h3>⚠️ Troubleshooting MCP Server</h3>
+                <div class="error-box">
+                    <h4>Issue: "Cannot connect to Odoo"</h4>
+                    <p><strong>Check:</strong></p>
+                    <ul>
+                        <li>✅ Odoo running hai? <code>http://localhost:8069</code></li>
+                        <li>✅ Database name correct hai? (odoo)</li>
+                        <li>✅ Username/Password correct hain? (admin/admin123)</li>
+                        <li>✅ PostgreSQL running hai?</li>
+                    </ul>
+                </div>
+
+                <div class="error-box">
+                    <h4>Issue: "Port 3000 already in use"</h4>
+                    <p><strong>Solution:</strong></p>
+                    <div class="code-block">
+<span class="comment">-- Check port usage</span>
+netstat -ano | findstr :3000
+
+<span class="comment">-- Kill the process</span>
+taskkill /PID &lt;PID&gt; /F
+                    </div>
+                </div>
+
+                <div class="error-box">
+                    <h4>Issue: "node: command not found"</h4>
+                    <p><strong>Solution:</strong></p>
+                    <p>Node.js install karein: <a href="https://nodejs.org/" target="_blank">https://nodejs.org/</a></p>
+                    <p>Ya PATH mein add karein Node.js location</p>
+                </div>
+
+                <h3>🔄 Auto-Start MCP Server (Optional)</h3>
+                <div class="step">
+                    <p><span class="step-number">1</span> <strong>Create batch file:</strong></p>
+                    <div class="code-block">notepad "C:\Spec Kit Plus\hackathon_00\gold tier\start_mcp.bat"</div>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">2</span> <strong>Paste this content:</strong></p>
+                    <div class="code-block">
+@echo off
+echo Starting Odoo MCP Server...
+cd /d "C:\Spec Kit Plus\hackathon_00\gold tier\mcp-odoo-adv"
+set PYTHONUTF8=1
+set MCP_PORT=3000
+python -X utf8 run_server_sse.py
+pause
+                    </div>
+                </div>
+                <div class="step">
+                    <p><span class="step-number">3</span> <strong>Save and double-click to run</strong></p>
+                </div>
+
+                <div class="info-box">
+                    <h4>💡 Important Notes:</h4>
+                    <ul>
+                        <li>MCP server ko alag CMD window mein run karein</li>
+                        <li>Odoo server bhi running hona chahiye pehle</li>
+                        <li>PostgreSQL service running hona chahiye</li>
+                        <li>AI Employee orchestrator bhi separate window mein run hoga</li>
+                        <li>Total 3 CMD windows: PostgreSQL (auto) + Odoo + MCP + AI Employee</li>
+                    </ul>
+                </div>
+
+                <h3>✅ MCP Setup Checklist</h3>
+                <ul class="checklist">
+                    <li>mcp-odoo-adv folder downloaded</li>
+                    <li>npm install completed successfully</li>
+                    <li>.env file created with correct credentials</li>
+                    <li>Main .env updated with ODOO_* variables</li>
+                    <li>mcp.json updated with odoo server config</li>
+                    <li>MCP server started (python run_server_sse.py)</li>
+                    <li>Port 3000 LISTENING (netstat -ano | findstr :3000)</li>
+                    <li>Odoo connection verified (logs mein "Authenticated successfully")</li>
+                </ul>
+            </div>
+
+            <!-- STEP 8: Final Access & Credentials -->
+            <div class="section" id="step8">
+                <h2><span class="step-number">8</span> Final Access & Credentials</h2>
+                
+                <h3>🌐 Database Access URL</h3>
+                <div class="link-box">
+                    <a href="https://sanafrasat.odoo.com" target="_blank">https://sanafrasat.odoo.com</a>
+                </div>
+
+                <h3>🔐 Login Credentials:</h3>
+                <table>
+                    <tr>
+                        <th>Field</th>
+                        <th>Value</th>
+                    </tr>
+                    <tr>
+                        <td>URL</td>
+                        <td><code>https://sanafrasat.odoo.com</code></td>
+                    </tr>
+                    <tr>
+                        <td>Email</td>
+                        <td>Your registered email</td>
+                    </tr>
+                    <tr>
+                        <td>Password</td>
+                        <td>Password received via email after form submission</td>
+                    </tr>
+                </table>
+
+                <h3>📋 Local Database Credentials:</h3>
+                <table>
+                    <tr>
+                        <th>Component</th>
+                        <th>Username</th>
+                        <th>Password</th>
+                    </tr>
+                    <tr>
+                        <td>PostgreSQL Superuser</td>
+                        <td><code>postgres</code></td>
+                        <td><code>postgres123</code></td>
+                    </tr>
+                    <tr>
+                        <td>Odoo Database</td>
+                        <td><code>openpg</code></td>
+                        <td><code>openpgpwd</code></td>
+                    </tr>
+                    <tr>
+                        <td>Odoo Master Admin</td>
+                        <td><code>admin</code></td>
+                        <td><code>admin123</code></td>
+                    </tr>
+                    <tr>
+                        <td>Odoo Database (Local)</td>
+                        <td>Your email</td>
+                        <td>Set during DB creation</td>
+                    </tr>
+                </table>
+
+                <div class="info-box">
+                    <h4>💡 Quick Access:</h4>
+                    <p>Future mein jab bhi database access karna ho:</p>
+                    <ul>
+                        <li>Local: <code>http://localhost:8069</code></li>
+                        <li>Cloud: <code>https://sanafrasat.odoo.com</code></li>
+                        <li>Database Manager: <code>http://localhost:8069/web/database/manager</code></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- STEP 9: Quick Access URLs -->
+            <div class="section" id="step9">
+                <h2><span class="step-number">9</span> Quick Access URLs</h2>
+                
+                <table>
+                    <tr>
+                        <th>Purpose</th>
+                        <th>URL</th>
+                    </tr>
+                    <tr>
+                        <td>PostgreSQL Download</td>
+                        <td><a href="https://www.postgresql.org/download/windows/" target="_blank">postgresql.org/download/windows/</a></td>
+                    </tr>
+                    <tr>
+                        <td>Odoo Community Download</td>
+                        <td><a href="https://www.odoo.com/page/download" target="_blank">odoo.com/page/download</a></td>
+                    </tr>
+                    <tr>
+                        <td>Local Odoo Login</td>
+                        <td><code>http://localhost:8069</code></td>
+                    </tr>
+                    <tr>
+                        <td>Database Manager</td>
+                        <td><code>http://localhost:8069/web/database/manager</code></td>
+                    </tr>
+                    <tr>
+                        <td>Database Selector</td>
+                        <td><code>http://localhost:8069/web/database/selector</code></td>
+                    </tr>
+                    <tr>
+                        <td>Accounting Trial</td>
+                        <td><a href="https://www.odoo.com/trial?selected_app=accountant" target="_blank">odoo.com/trial?selected_app=accountant</a></td>
+                    </tr>
+                    <tr>
+                        <td>Cloud Database</td>
+                        <td><a href="https://sanafrasat.odoo.com" target="_blank">sanafrasat.odoo.com</a></td>
+                    </tr>
+                    <tr>
+                        <td>Accounting Dashboard</td>
+                        <td><code>http://localhost:8069/web#action=account.account_action_dashboard</code></td>
+                    </tr>
+                    <tr>
+                        <td>Invoices List</td>
+                        <td><code>http://localhost:8069/web#action=account.action_move_out_invoice_type&view_type=list</code></td>
+                    </tr>
+                    <tr>
+                        <td>Apps Menu</td>
+                        <td><code>http://localhost:8069/web#action=base.open_module_tree</code></td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- STEP 10: Important Paths -->
+            <div class="section" id="step10">
+                <h2><span class="step-number">10</span> Important File Paths</h2>
+                
+                <table>
+                    <tr>
+                        <th>Component</th>
+                        <th>Path</th>
+                    </tr>
+                    <tr>
+                        <td>PostgreSQL Installation</td>
+                        <td><code>C:\Program Files\PostgreSQL\15\</code></td>
+                    </tr>
+                    <tr>
+                        <td>PostgreSQL Config</td>
+                        <td><code>C:\Program Files\PostgreSQL\15\data\postgresql.conf</code></td>
+                    </tr>
+                    <tr>
+                        <td>PostgreSQL Authentication</td>
+                        <td><code>C:\Program Files\PostgreSQL\15\data\pg_hba.conf</code></td>
+                    </tr>
+                    <tr>
+                        <td>PostgreSQL Logs</td>
+                        <td><code>C:\Program Files\PostgreSQL\15\data\postgresql.log</code></td>
+                    </tr>
+                    <tr>
+                        <td>Odoo Installation</td>
+                        <td><code>C:\Program Files\Odoo 19.0.20260409\</code></td>
+                    </tr>
+                    <tr>
+                        <td>Odoo Config File</td>
+                        <td><code>C:\Program Files\Odoo 19.0.20260409\server\odoo.conf</code></td>
+                    </tr>
+                    <tr>
+                        <td>Odoo Logs</td>
+                        <td><code>C:\Program Files\Odoo 19.0.20260409\server\odoo.log</code></td>
+                    </tr>
+                    <tr>
+                        <td>Odoo Addons</td>
+                        <td><code>C:\Program Files\Odoo 19.0.20260409\server\odoo\addons</code></td>
+                    </tr>
+                    <tr>
+                        <td>Odoo Data Directory</td>
+                        <td><code>C:\Users\Len-X131e\AppData\Local\OpenERP S.A\Odoo</code></td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- STEP 11: Troubleshooting -->
+            <div class="section" id="step11">
+                <h2><span class="step-number">11</span> Troubleshooting Checklist</h2>
+                
+                <h3>✅ Verification Checklist</h3>
+                <ul class="checklist">
+                    <li>PostgreSQL Installed - Run: <code>psql --version</code></li>
+                    <li>PostgreSQL Service Running - Run: <code>sc query postgresql-x64-15</code></li>
+                    <li>Odoo Installed - Check: <code>C:\Program Files\Odoo 19.0.20260409\</code></li>
+                    <li>Odoo Running - Visit: <code>http://localhost:8069</code></li>
+                    <li>Database Created - Check: <code>http://localhost:8069/web/database/manager</code></li>
+                    <li>Accounting Activated - Login and check Apps menu</li>
+                    <li>Demo Data Loaded - Sample invoices/customers visible</li>
+                </ul>
+
+                <h3>🔧 Common Issues & Solutions</h3>
+                <table>
+                    <tr>
+                        <th>Issue</th>
+                        <th>Solution</th>
+                    </tr>
+                    <tr>
+                        <td>PostgreSQL not starting</td>
+                        <td>Run: <code>net start postgresql-x64-15</code> (Admin CMD)</td>
+                    </tr>
+                    <tr>
+                        <td>Access Denied error</td>
+                        <td>Check <code>admin_passwd</code> in odoo.conf (should be: admin123)</td>
+                    </tr>
+                    <tr>
+                        <td>Password authentication failed</td>
+                        <td>Edit <code>pg_hba.conf</code>: change <code>scram-sha-256</code> to <code>trust</code></td>
+                    </tr>
+                    <tr>
+                        <td>Port 8069 already in use</td>
+                        <td>Run: <code>netstat -ano | findstr :8069</code>, kill the process</td>
+                    </tr>
+                    <tr>
+                        <td>Accounting module not available</td>
+                        <td>Create database WITH demo data selected</td>
+                    </tr>
+                    <tr>
+                        <td>Enterprise dependencies error</td>
+                        <td>Use demo data OR install Community modules from GitHub</td>
+                    </tr>
+                </table>
+
+                <h3>🚀 Quick Restart Commands</h3>
+                <div class="code-block">
+<span class="comment">-- Restart All Services (Admin CMD)</span>
+net stop postgresql-x64-15
+net start postgresql-x64-15
+
+<span class="comment">-- Start Odoo manually</span>
+odoo --db-filter=odoo
+
+<span class="comment">-- Check running services</span>
+netstat -ano | findstr :8069
+sc query postgresql-x64-15
+                </div>
+
+                <h3>📞 Support & Documentation</h3>
+                <div class="link-box">
+                    <ul>
+                        <li><strong>Odoo Documentation:</strong> <a href="https://www.odoo.com/documentation" target="_blank">odoo.com/documentation</a></li>
+                        <li><strong>Odoo 19 External API:</strong> <a href="https://www.odoo.com/documentation/19.0/developer/reference/external_api.html" target="_blank">odoo.com/documentation/19.0/developer/reference/external_api.html</a></li>
+                        <li><strong>PostgreSQL Documentation:</strong> <a href="https://www.postgresql.org/docs/" target="_blank">postgresql.org/docs/</a></li>
+                        <li><strong>Odoo Community Themes:</strong> <a href="https://github.com/odoo/design-themes" target="_blank">github.com/odoo/design-themes</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-box" style="margin-top: 30px;">
+                <h4>📝 Notes for Future Reference:</h4>
+                <ul>
+                    <li><strong>Database Recreation:</strong> If database corrupt ho jaye, Database Manager se delete karke dobara create karein</li>
+                    <li><strong>Config Backup:</strong> <code>odoo.conf</code> aur <code>pg_hba.conf</code> files ka backup lein</li>
+                    <li><strong>Service Auto-Start:</strong> PostgreSQL service Windows startup par automatically start hoti hai</li>
+                    <li><strong>Odoo Auto-Start:</strong> Odoo ko manually start karna padta hai ya Windows Task Scheduler use karein</li>
+                    <li><strong>Demo Data:</strong> Baad mein demo data delete kar sakte hain Settings → Technical menu se</li>
+                </ul>
+            </div>
+
+            <!-- STEP 12: Local vs Cloud Odoo -->
+            <div class="section" id="step12">
+                <h2><span class="step-number">12</span> Local vs Cloud Odoo - Key Differences</h2>
+
+                <h3>🤔 Do Odoo Types Hain:</h3>
+                
+                <table>
+                    <tr>
+                        <th>Feature</th>
+                        <th>🖥️ Local Odoo (localhost:8069)</th>
+                        <th>☁️ Cloud Odoo (sanafrasat.odoo.com)</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Runs On</strong></td>
+                        <td>Your computer</td>
+                        <td>Odoo's servers (internet)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cost</strong></td>
+                        <td>FREE (Community Edition)</td>
+                        <td>Paid subscription (Enterprise)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Control</strong></td>
+                        <td>Full control - modify everything</td>
+                        <td>Limited - Odoo manages it</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Data Storage</strong></td>
+                        <td>Local PostgreSQL database</td>
+                        <td>Odoo's cloud servers</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MCP Server Support</strong></td>
+                        <td>✅ YES - Full JSON-RPC API access</td>
+                        <td>❌ NO - JSON-RPC API not available</td>
+                    </tr>
+                    <tr>
+                        <td><strong>AI Employee Integration</strong></td>
+                        <td>✅ YES - Works perfectly</td>
+                        <td>❌ NO - Not supported</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Access</strong></td>
+                        <td>Only from your computer (localhost)</td>
+                        <td>From anywhere (internet)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Modules</strong></td>
+                        <td>Community (free)</td>
+                        <td>Enterprise (paid features)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Customization</strong></td>
+                        <td>Unlimited - code modify kar sakte hain</td>
+                        <td>Limited - settings only</td>
+                    </tr>
+                    <tr>
+                        <td><strong>URL</strong></td>
+                        <td><code>http://localhost:8069</code></td>
+                        <td><code>https://sanafrasat.odoo.com</code></td>
+                    </tr>
+                </table>
+
+                <h3>⚠️ Critical Difference:</h3>
+                
+                <div class="error-box">
+                    <h4>🚫 Local and Cloud are SEPARATE!</h4>
+                    <p>Yeh dono <strong>bilkul alag databases</strong> hain:</p>
+                    <ul>
+                        <li>❌ Local Odoo ka data cloud Odoo mein nahi jata</li>
+                        <li>❌ Cloud Odoo ka data local Odoo mein nahi aata</li>
+                        <li>❌ Dono ko sync nahi kiya ja sakta easily</li>
+                        <li>❌ Same email/password use kar sakte hain, lekin data separate hai</li>
+                    </ul>
+                </div>
+
+                <h3>✅ MCP Server ke Liye: LOCAL ODOO Use Karein</h3>
+                
+                <div class="solution-box">
+                    <h4>Why Local Odoo is Required for AI Employee:</h4>
+                    <ul>
+                        <li>✅ MCP server sirf local Odoo se connect kar sakta hai</li>
+                        <li>✅ JSON-RPC API sirf local/community Odoo mein available hai</li>
+                        <li>✅ Cloud Odoo ka /jsonrpc endpoint 404 error deta hai</li>
+                        <li>✅ AI Employee ko accounting data access karna hai via API</li>
+                        <li>✅ Full control over database and operations</li>
+                    </ul>
+                </div>
+
+                <h3>📊 Your Current Setup:</h3>
+                
+                <table>
+                    <tr>
+                        <th>Type</th>
+                        <th>URL</th>
+                        <th>Email</th>
+                        <th>Password</th>
+                        <th>MCP Support</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Local</strong></td>
+                        <td><code>http://localhost:8069</code></td>
+                        <td>sanafarasat123@gmail.com</td>
+                        <td>ODOO12345</td>
+                        <td>✅ YES</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cloud</strong></td>
+                        <td><code>https://sanafrasat.odoo.com</code></td>
+                        <td>sanafarasat123@gmail.com</td>
+                        <td>SanaFarasatAccountingDB777</td>
+                        <td>❌ NO</td>
+                    </tr>
+                </table>
+
+                <div class="info-box">
+                    <h4>💡 Recommendation:</h4>
+                    <p><strong>Gold Tier AI Employee ke liye:</strong></p>
+                    <ul>
+                        <li>✅ <strong>Primary:</strong> Local Odoo (localhost:8069) - MCP server ke liye</li>
+                        <li>⚠️ <strong>Secondary:</strong> Cloud Odoo - sirf manual access/testing ke liye</li>
+                        <li>⚠️ Dono ko sync mat karein - separate databases samjhein</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- STEP 13: MCP Server Troubleshooting -->
+            <div class="section" id="step13">
+                <h2><span class="step-number">13</span> MCP Server Setup - Complete Troubleshooting Guide</h2>
+
+                <h3>📋 MCP Server Setup Steps:</h3>
+                <ul class="checklist">
+                    <li>mcp-odoo-adv repository cloned from GitHub</li>
+                    <li>Python dependencies installed (pip install -e .)</li>
+                    <li>fastmcp module installed</li>
+                    <li>.env file created with correct credentials</li>
+                    <li>PostgreSQL permissions fixed</li>
+                    <li>Database created with demo data</li>
+                    <li>MCP server started successfully</li>
+                </ul>
+
+                <h3>⚠️ Issues Encountered & Solutions:</h3>
+
+                <h4>Issue 1: FastMCP Module Not Found</h4>
+                <div class="error-box">
+                    <h4>Error Message:</h4>
+                    <div class="code-block">ModuleNotFoundError: No module named 'fastmcp'</div>
+                    <h4>Root Cause:</h4>
+                    <p>pip install -e . command timeout ho gaya tha, fastmcp install nahi hua tha.</p>
+                    <h4>Solution:</h4>
+                    <div class="code-block">cd "C:\Spec Kit Plus\hackathon_00\gold tier\mcp-odoo-adv"
+pip install fastmcp>=2.12.0</div>
+                </div>
+
+                <h4>Issue 2: UTF-8 Encoding Error</h4>
+                <div class="error-box">
+                    <h4>Error Message:</h4>
+                    <div class="code-block">UnicodeEncodeError: 'charmap' codec can't encode characters
+*** You may need to add PYTHONIOENCODING=utf-8 to your environment ***</div>
+                    <h4>Root Cause:</h4>
+                    <p>Windows CMD default encoding CP1252 hai, UTF-8 nahi. Rich library (console output) Unicode characters print nahi kar pa rahi thi.</p>
+                    <h4>Solution:</h4>
+                    <div class="code-block">run_server_sse.py file mein add kiya:
+
+import io
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8')
+os.environ['PYTHONIOENCODING'] = 'utf-8'
+
+Server run karte waqt:
+set PYTHONUTF8=1
+python -X utf8 run_server_sse.py</div>
+                </div>
+
+                <h4>Issue 3: No .env File Found</h4>
+                <div class="error-box">
+                    <h4>Error Message:</h4>
+                    <div class="code-block">FileNotFoundError: No Odoo configuration found.
+Searched for .env in:
+  .env
+  C:\Users\Len-X131e/.config/odoo/.env
+  C:\Users\Len-X131e/.env</div>
+                    <h4>Root Cause:</h4>
+                    <p>Working directory different thi. Server ko .env file nahi mil rahi thi.</p>
+                    <h4>Solution:</h4>
+                    <div class="code-block">cd "C:\Spec Kit Plus\hackathon_00\gold tier\mcp-odoo-adv"
+python run_server_sse.py
+
+Make sure .env file is in the mcp-odoo-adv folder with correct format:
+ODOO_URL=http://localhost:8069
+ODOO_DB=odoo
+ODOO_USERNAME=your_email
+ODOO_PASSWORD=your_password
+MCP_PORT=3000
+MCP_HOST=localhost</div>
+                </div>
+
+                <h4>Issue 4: Database Permission Denied</h4>
+                <div class="error-box">
+                    <h4>Error Message:</h4>
+                    <div class="code-block">Authentication error: Odoo error: permission denied for schema public</div>
+                    <h4>Root Cause:</h4>
+                    <p>Database <code>postgres</code> user ne banaya tha, lekin Odoo config mein <code>openpg</code> user set tha. openpg user ko schema public par permissions nahi the.</p>
+                    <h4>Solution:</h4>
+                    <div class="code-block">cmd /c "set PGPASSWORD=postgres123 && "C:\Program Files\PostgreSQL\15\bin\psql.exe" -U postgres -d odoo -c "ALTER DATABASE odoo OWNER TO openpg;""
+
+cmd /c "set PGPASSWORD=postgres123 && "C:\Program Files\PostgreSQL\15\bin\psql.exe" -U postgres -d odoo -c "ALTER SCHEMA public OWNER TO openpg;"</div>
+                </div>
+
+                <h4>Issue 5: Relation Already Exists (Database Corrupt)</h4>
+                <div class="error-box">
+                    <h4>Error Message:</h4>
+                    <div class="code-block">ValueError: Failed to authenticate with Odoo: Odoo error: relation "orm_signaling_registry" already exists
+ValueError: Failed to authenticate with Odoo: Odoo error: relation "orm_signaling_default" already exists</div>
+                    <h4>Root Cause:</h4>
+                    <p>Database corrupt state mein tha. PostgreSQL user mismatch ki wajah se Odoo tables properly initialize nahi hue the.</p>
+                    <h4>Solution:</h4>
+                    <div class="code-block">-- Option 1: Drop problematic tables
+cmd /c "set PGPASSWORD=openpgpwd && "C:\Program Files\PostgreSQL\15\bin\psql.exe" -U openpg -d odoo -c "DROP TABLE IF EXISTS orm_signaling_registry CASCADE;""
+cmd /c "set PGPASSWORD=openpgpwd && "C:\Program Files\PostgreSQL\15\bin\psql.exe" -U openpg -d odoo -c "DROP TABLE IF EXISTS orm_signaling_default CASCADE;""
+
+-- Option 2: Recreate database (RECOMMENDED)
+cmd /c "set PGPASSWORD=postgres123 && "C:\Program Files\PostgreSQL\15\bin\psql.exe" -U postgres -c "DROP DATABASE odoo WITH (FORCE);""
+cmd /c "set PGPASSWORD=postgres123 && "C:\Program Files\PostgreSQL\15\bin\psql.exe" -U postgres -c "CREATE DATABASE odoo OWNER openpg;""
+cmd /c "set PGPASSWORD=postgres123 && "C:\Program Files\PostgreSQL\15\bin\psql.exe" -U postgres -c "GRANT ALL PRIVILEGES ON DATABASE odoo TO openpg;""
+
+-- Phir Database Manager se naya database create karein WITH demo data</div>
+                </div>
+
+                <h4>Issue 6: Invalid Username or Password</h4>
+                <div class="error-box">
+                    <h4>Error Message:</h4>
+                    <div class="code-block">Authentication failed: Invalid username or password</div>
+                    <h4>Root Cause:</h4>
+                    <p>Multiple possibilities:</p>
+                    <ul>
+                        <li>.env file mein ODOO_USERNAME ki jagah ODOO_USER likha tha</li>
+                        <li>Cloud Odoo ka password local Odoo ke liye use kar rahe the</li>
+                        <li>Email address vs login name mismatch</li>
+                    </ul>
+                    <h4>Solution:</h4>
+                    <div class="code-block">.env file mein EXACT format:
+ODOO_USERNAME=sanafarasat123@gmail.com  (NOT ODOO_USER)
+ODOO_PASSWORD=ODOO12345  (Local Odoo ka password, NOT cloud)
+
+Note:
+- Local Odoo: localhost:8069, Password: ODOO12345
+- Cloud Odoo: sanafrasat.odoo.com, Password: SanaFarasatAccountingDB777
+- MCP server SIRF local Odoo se connect kar sakta hai!</div>
+                </div>
+
+                <h4>Issue 7: Cloud Odoo 404 Error</h4>
+                <div class="error-box">
+                    <h4>Error Message:</h4>
+                    <div class="code-block">404 Client Error: Not Found for url: https://sanafrasat.odoo.com/jsonrpc</div>
+                    <h4>Root Cause:</h4>
+                    <p>Cloud Odoo JSON-RPC API support nahi karta. /jsonrpc endpoint cloud pe available nahi hai.</p>
+                    <h4>Solution:</h4>
+                    <div class="code-block">MCP server ke liye SIRF local Odoo use karein:
+
+.env file mein:
+ODOO_URL=http://localhost:8069  (NOT https://sanafrasat.odoo.com)
+
+Cloud Odoo sirf manual access ke liye hai, MCP/AI ke liye nahi.</div>
+                </div>
+
+                <h3>🔧 Using uv (Python Package Manager) - Alternative Method:</h3>
+                
+                <div class="info-box">
+                    <h4>What is uv?</h4>
+                    <p>uv ek fast Python package installer hai (pip se 10-100x tez). Agar aap regularly Python projects manage karte hain to uv use karna behtar hai.</p>
+                </div>
+
+                <div class="step">
+                    <p><span class="step-number">1</span> <strong>Install uv:</strong></p>
+                    <div class="code-block">pip install uv</div>
+                </div>
+
+                <div class="step">
+                    <p><span class="step-number">2</span> <strong>Initialize project with uv:</strong></p>
+                    <div class="code-block">cd "C:\Spec Kit Plus\hackathon_00\gold tier\mcp-odoo-adv"
+uv init</div>
+                </div>
+
+                <div class="step">
+                    <p><span class="step-number">3</span> <strong>Create virtual environment:</strong></p>
+                    <div class="code-block">uv venv
+.venv\Scripts\activate  # Windows</div>
+                </div>
+
+                <div class="step">
+                    <p><span class="step-number">4</span> <strong>Install dependencies with uv:</strong></p>
+                    <div class="code-block">uv pip install -e .</div>
+                </div>
+
+                <div class="step">
+                    <p><span class="step-number">5</span> <strong>Run MCP server:</strong></p>
+                    <div class="code-block">set PYTHONUTF8=1
+set MCP_PORT=3000
+python -X utf8 run_server_sse.py</div>
+                </div>
+
+                <div class="solution-box">
+                    <h4>✅ Benefits of using uv:</h4>
+                    <ul>
+                        <li>⚡ Much faster installation (10-100x)</li>
+                        <li>🔒 Better dependency resolution</li>
+                        <li>📦 Isolated virtual environment</li>
+                        <li>🔄 Reproducible builds</li>
+                        <li>💾 Less disk space usage</li>
+                    </ul>
+                </div>
+
+                <h3>🚀 MCP Server Start Commands:</h3>
+                <div class="code-block">
+<span class="comment"># Method 1: Direct Python</span>
+cd "C:\Spec Kit Plus\hackathon_00\gold tier\mcp-odoo-adv"
+set PYTHONUTF8=1
+set MCP_PORT=3000
+python -X utf8 run_server_sse.py
+
+<span class="comment"># Method 2: Using uv</span>
+cd "C:\Spec Kit Plus\hackathon_00\gold tier\mcp-odoo-adv"
+.venv\Scripts\activate
+set PYTHONUTF8=1
+set MCP_PORT=3000
+python -X utf8 run_server_sse.py
+
+<span class="comment"># Method 3: Create batch file for auto-start</span>
+notepad start_mcp.bat
+
+<span class="comment"># Paste in batch file:</span>
+@echo off
+cd /d "C:\Spec Kit Plus\hackathon_00\gold tier\mcp-odoo-adv"
+set PYTHONUTF8=1
+set MCP_PORT=3000
+python -X utf8 run_server_sse.py
+pause
+
+<span class="comment"># Double-click start_mcp.bat to run</span>
+                </div>
+
+                <h3>✅ MCP Server Verification:</h3>
+                <div class="code-block">
+<span class="comment"># Check if server is running:</span>
+netstat -ano | findstr :3000
+
+<span class="comment"># Should show:</span>
+  TCP    0.0.0.0:3000           0.0.0.0:0              LISTENING       &lt;PID&gt;
+
+<span class="comment"># Check logs:</span>
+dir "C:\Spec Kit Plus\hackathon_00\gold tier\mcp-odoo-adv\logs" /b /o-d
+
+<span class="comment"># Look for "Authenticated successfully" in latest log</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>Odoo & PostgreSQL Installation Guide</strong></p>
+            <p>Created for Gold Tier AI Employee - Hackathon 00</p>
+            <p>Odoo 19 | PostgreSQL 15 | Windows 10/11</p>
+            <p style="margin-top: 10px; font-size: 0.9em; opacity: 0.8;">Last Updated: April 16, 2026</p>
+        </div>
+    </div>
+</body>
+</html>

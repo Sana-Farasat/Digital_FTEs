@@ -1,0 +1,28 @@
+{
+  "servers": [
+    {
+      "name": "filesystem",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "../AI_Employee_Vault"],
+      "description": "Access to Obsidian vault files"
+    },
+    {
+      "name": "email",
+      "command": "node",
+      "args": ["scripts/email-mcp/index.js"],
+      "env": {
+        "GMAIL_CREDENTIALS_PATH": "scripts/credentials.json"
+      },
+      "description": "Gmail integration for sending emails"
+    },
+    {
+      "name": "browser",
+      "command": "npx",
+      "args": ["-y", "@anthropic/browser-mcp"],
+      "env": {
+        "HEADLESS": "true"
+      },
+      "description": "Browser automation for LinkedIn and web interactions"
+    }
+  ]
+}

@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odoo Community - Complete Installation Guide (Windows)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f6f8fa;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #24292e;
+            border-bottom: 2px solid #eaecef;
+            padding-bottom: 0.3em;
+            margin-bottom: 1em;
+            font-size: 2em;
+        }
+
+        h2 {
+            color: #24292e;
+            border-bottom: 1px solid #eaecef;
+            padding-bottom: 0.3em;
+            margin-top: 2em;
+            margin-bottom: 1em;
+            font-size: 1.5em;
+        }
+
+        h3 {
+            color: #24292e;
+            margin-top: 1.5em;
+            margin-bottom: 0.75em;
+            font-size: 1.25em;
+        }
+
+        h4 {
+            color: #24292e;
+            margin-top: 1.2em;
+            margin-bottom: 0.5em;
+            font-size: 1.1em;
+        }
+
+        p {
+            margin-bottom: 1em;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #eaecef;
+            margin: 2em 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5em;
+        }
+
+        table th, table td {
+            padding: 12px 16px;
+            border: 1px solid #dfe2e5;
+            text-align: left;
+        }
+
+        table th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+            color: #24292e;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        table tr:hover {
+            background-color: #f1f8ff;
+        }
+
+        a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        code {
+            background-color: #f6f8fa;
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+            font-size: 0.9em;
+            color: #e83e8c;
+        }
+
+        pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            border-radius: 6px;
+            overflow: auto;
+            margin-bottom: 1em;
+            line-height: 1.45;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: #333;
+            font-size: 0.9em;
+        }
+
+        blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding-left: 1em;
+            margin-left: 0;
+            color: #6a737d;
+        }
+
+        ul, ol {
+            margin-left: 2em;
+            margin-bottom: 1em;
+        }
+
+        li {
+            margin-bottom: 0.5em;
+        }
+
+        .warning {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px 16px;
+            border-radius: 4px;
+            margin-bottom: 1em;
+            color: #856404;
+        }
+
+        .success {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 12px 16px;
+            border-radius: 4px;
+            margin-bottom: 1em;
+            color: #155724;
+        }
+
+        .info {
+            background-color: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 12px 16px;
+            border-radius: 4px;
+            margin-bottom: 1em;
+            color: #0c5460;
+        }
+
+        .checklist {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .checklist li:before {
+            content: "☐ ";
+            color: #6a737d;
+            font-size: 1.2em;
+        }
+
+        .emoji {
+            font-size: 1.2em;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #586069;
+            font-style: italic;
+            margin-bottom: 1.5em;
+        }
+
+        .footer {
+            margin-top: 3em;
+            padding-top: 1em;
+            border-top: 1px solid #eaecef;
+            color: #6a737d;
+            font-size: 0.9em;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+
+            table {
+                font-size: 0.9em;
+            }
+
+            pre {
+                font-size: 0.85em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><span class="emoji">📋</span> Odoo Community - Complete Installation Guide (Windows)</h1>
+        <p class="subtitle">Step-by-step guide for Gold Tier AI Employee setup</p>
+
+        <hr>
+
+        <h2><span class="emoji">📋</span> Prerequisites</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Component</th>
+                    <th>Version</th>
+                    <th>Download Link</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Python</strong></td>
+                    <td>3.13+</td>
+                    <td><a href="https://www.python.org/downloads/">python.org/downloads</a></td>
+                </tr>
+                <tr>
+                    <td><strong>PostgreSQL</strong></td>
+                    <td>15 or 16</td>
+                    <td><a href="https://www.postgresql.org/download/windows/">postgresql.org/download</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Odoo Community</strong></td>
+                    <td>19</td>
+                    <td><a href="https://www.odoo.com/page/download">odoo.com/download</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Node.js</strong></td>
+                    <td>v24+ LTS</td>
+                    <td><a href="https://nodejs.org/">nodejs.org</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="info">
+            <strong>Estimated Time:</strong> 30-45 minutes
+        </div>
+
+        <hr>
+
+        <h2><span class="emoji">🗂️</span> Installation Steps</h2>
+
+        <h3><strong>Step 1: Install PostgreSQL</strong></h3>
+
+        <h4>1.1 Download PostgreSQL</h4>
+
+        <ol>
+            <li>Visit: <a href="https://www.postgresql.org/download/windows/">postgresql.org/download/windows</a></li>
+            <li>Click <strong>"Download the installer"</strong></li>
+            <li>Select <strong>PostgreSQL 15</strong> (recommended)</li>
+            <li>Download the <strong>Windows x86-64</strong> installer</li>
+        </ol>
+
+        <h4>1.2 Run Installer</h4>
+
+        <ol>
+            <li><strong>Run as Administrator</strong></li>
+            <li><strong>Installation Directory:</strong>
+                <pre><code>C:\Program Files\PostgreSQL\15</code></pre>
+            </li>
+            <li><strong>Select Components:</strong>
+                <ul>
+                    <li>✅ PostgreSQL Server</li>
+                    <li>✅ pgAdmin 4</li>
+                    <li>✅ Command Line Tools</li>
+                    <li>❌ Stack Builder (optional)</li>
+                </ul>
+            </li>
+            <li><strong>Password Setup:</strong>
+                <pre><code>Superuser (postgres) password: postgres123</code></pre>
+                <div class="warning">
+                    <span class="emoji">⚠️</span> <strong>Yeh password yaad rakhna!</strong>
+                </div>
+            </li>
+            <li><strong>Port:</strong>
+                <pre><code>5432 (default)</code></pre>
+            </li>
+            <li><strong>Locale:</strong>
+                <pre><code>Default [English, United States]</code></pre>
+            </li>
+            <li><strong>Finish</strong> - Installation complete!</li>
+        </ol>
+
+        <h4>1.3 Verify PostgreSQL</h4>
+
+        <pre><code># Command Prompt run karein
+"C:\Program Files\PostgreSQL\15\bin\psql.exe" -U postgres
+
+# Password enter karein: postgres123
+# Agar prompt dikhai de to PostgreSQL chal raha hai ✅
+
+\q
+# Exit karein</code></pre>
+
+        <hr>
+
+        <h3><strong>Step 2: Create Odoo Database</strong></h3>
+
+        <h4>2.1 Open pgAdmin</h4>
+
+        <ol>
+            <li><strong>Start Menu</strong> → Search <strong>"pgAdmin 4"</strong></li>
+            <li><strong>Open pgAdmin</strong></li>
+            <li><strong>Master Password</strong> set karein (koi bhi password)</li>
+        </ol>
+
+        <h4>2.2 Create Database User</h4>
+
+        <ol>
+            <li><strong>Left Panel:</strong> Servers → PostgreSQL 15 → Login/Group Roles</li>
+            <li><strong>Right-click</strong> → <strong>Create</strong> → <strong>Login/Group Role</strong></li>
+            <li><strong>General Tab:</strong>
+                <pre><code>Name: odoo</code></pre>
+            </li>
+            <li><strong>Definition Tab:</strong>
+                <pre><code>Password: odoo123</code></pre>
+            </li>
+            <li><strong>Privileges Tab:</strong>
+                <ul>
+                    <li>Can login? <strong>Yes ✅</strong></li>
+                    <li>Create databases? <strong>Yes ✅</strong></li>
+                    <li>Create roles? <strong>Yes ✅</strong></li>
+                </ul>
+            </li>
+            <li><strong>Save</strong></li>
+        </ol>
+
+        <h4>2.3 Create Database</h4>
+
+        <ol>
+            <li><strong>Left Panel:</strong> Databases</li>
+            <li><strong>Right-click</strong> → <strong>Create</strong> → <strong>Database</strong></li>
+            <li><strong>General Tab:</strong>
+                <pre><code>Database: odoo
+Owner: odoo</code></pre>
+            </li>
+            <li><strong>Save</strong></li>
+        </ol>
+
+        <h4>2.4 Alternative: Command Line Method</h4>
+
+        <pre><code># Open Command Prompt
+"C:\Program Files\PostgreSQL\15\bin\psql.exe" -U postgres
+
+# SQL commands run karein:
+CREATE USER odoo WITH PASSWORD 'odoo123';
+CREATE DATABASE odoo OWNER odoo;
+GRANT ALL PRIVILEGES ON DATABASE odoo TO odoo;
+\q</code></pre>
+
+        <hr>
+
+        <h3><strong>Step 3: Install Odoo Community</strong></h3>
+
+        <h4><strong>Option A: Official Windows Installer (Recommended)</strong></h4>
+
+        <h4>3.1 Download Odoo</h4>
+
+        <ol>
+            <li>Visit: <a href="https://www.odoo.com/page/download">odoo.com/page/download</a></li>
+            <li>Click <strong>"Download"</strong> under <strong>Odoo Community</strong></li>
+            <li>Select <strong>Windows Installer</strong></li>
+            <li>Download <code>.exe</code> file</li>
+        </ol>
+
+        <h4>3.2 Run Installer</h4>
+
+        <ol>
+            <li><strong>Run as Administrator</strong></li>
+            <li><strong>Installation Directory:</strong>
+                <pre><code>C:\Odoo</code></pre>
+            </li>
+            <li><strong>PostgreSQL Settings:</strong>
+                <pre><code>Server: localhost
+Port: 5432
+Superuser: postgres
+Password: postgres123</code></pre>
+            </li>
+            <li><strong>Odoo Admin Password:</strong>
+                <pre><code>admin123</code></pre>
+                <div class="warning">
+                    <span class="emoji">⚠️</span> <strong>Yeh password bhi yaad rakhna!</strong>
+                </div>
+            </li>
+            <li><strong>Install</strong> - Wait for completion</li>
+            <li><strong>Finish</strong></li>
+        </ol>
+
+        <h4>3.3 Start Odoo</h4>
+
+        <ol>
+            <li><strong>Start Menu</strong> → Search <strong>"Odoo"</strong></li>
+            <li><strong>Click Odoo</strong> - Browser will open automatically</li>
+            <li><strong>URL:</strong> <a href="http://localhost:8069">http://localhost:8069</a></li>
+        </ol>
+
+        <h4>3.4 First Time Setup</h4>
+
+        <ol>
+            <li><strong>Create Database:</strong>
+                <pre><code>Master Password: admin123
+Database Name: odoo
+Email: your-email@example.com
+Password: admin123
+Language: English
+Country: Pakistan</code></pre>
+            </li>
+            <li><strong>Click "Create Database"</strong></li>
+            <li><strong>Select Apps (Optional):</strong>
+                <ul>
+                    <li>✅ Accounting</li>
+                    <li>✅ Invoicing</li>
+                    <li>✅ Contacts</li>
+                    <li>✅ CRM</li>
+                </ul>
+            </li>
+            <li><strong>Click "Install"</strong></li>
+        </ol>
+
+        <hr>
+
+        <h4><strong>Option B: Python Installation (Advanced)</strong></h4>
+
+        <h4>3.1 Install Odoo via pip</h4>
+
+        <pre><code># Command Prompt (Admin) run karein
+pip install odoo
+
+# Verify installation
+odoo --version</code></pre>
+
+        <h4>3.2 Create Odoo Configuration</h4>
+
+        <pre><code># Config file create karein
+notepad C:\Odoo\odoo.conf</code></pre>
+
+        <p><strong>Paste this content:</strong></p>
+
+        <pre><code>[options]
+; Database settings
+db_host = localhost
+db_port = 5432
+db_user = odoo
+db_password = odoo123
+db_name = odoo
+
+; Server settings
+http_port = 8069
+admin_passwd = admin123
+
+; Addons path
+addons_path = C:\Odoo\addons
+
+; Logging
+log_level = info
+logfile = C:\Odoo\odoo.log</code></pre>
+
+        <h4>3.3 Start Odoo</h4>
+
+        <pre><code># Command Prompt run karein
+odoo --config C:\Odoo\odoo.conf
+
+# Ya directly:
+odoo --db-filter=odoo --addons-path=C:\Odoo\addons</code></pre>
+
+        <hr>
+
+        <h3><strong>Step 4: Verify Odoo Installation</strong></h3>
+
+        <h4>4.1 Check Odoo is Running</h4>
+
+        <ol>
+            <li><strong>Browser open karein</strong></li>
+            <li><strong>Visit:</strong> <a href="http://localhost:8069">http://localhost:8069</a></li>
+            <li><strong>Login Page dikhai de</strong> ✅</li>
+        </ol>
+
+        <h4>4.2 Login</h4>
+
+        <pre><code>Database: odoo
+Email: your-email@example.com
+Password: admin123</code></pre>
+
+        <h4>4.3 Check Services</h4>
+
+        <ol>
+            <li><strong>Apps Menu</strong> → Search <strong>"Accounting"</strong></li>
+            <li><strong>Install</strong> if not installed</li>
+            <li><strong>Verify</strong> all modules working</li>
+        </ol>
+
+        <hr>
+
+        <h3><strong>Step 5: Install Odoo MCP Server</strong></h3>
+
+        <h4>5.1 Download MCP Server</h4>
+
+        <pre><code># Gold tier folder mein
+cd "C:\Spec Kit Plus\hackathon_00\gold tier"
+
+# Clone MCP repository
+git clone https://github.com/AlanOgic/mcp-odoo-adv.git
+
+# Ya manually download karein:
+# https://github.com/AlanOgic/mcp-odoo-adv</code></pre>
+
+        <h4>5.2 Install Dependencies</h4>
+
+        <pre><code>cd mcp-odoo-adv
+npm install</code></pre>
+
+        <h4>5.3 Configure MCP Server</h4>
+
+        <pre><code># Create .env file
+notepad .env</code></pre>
+
+        <p><strong>Paste this:</strong></p>
+
+        <pre><code># Odoo Connection
+ODOO_URL=http://localhost:8069
+ODOO_DB=odoo
+ODOO_USER=admin
+ODOO_PASSWORD=admin123
+
+# MCP Server
+MCP_PORT=3000
+MCP_HOST=localhost</code></pre>
+
+        <h4>5.4 Test MCP Server</h4>
+
+        <pre><code># Start MCP server
+node index.js
+
+# Should show:
+# "Odoo MCP Server running on http://localhost:3000"</code></pre>
+
+        <hr>
+
+        <h3><strong>Step 6: Configure AI Employee Integration</strong></h3>
+
+        <h4>6.1 Update .env File</h4>
+
+        <pre><code>cd "C:\Spec Kit Plus\hackathon_00\gold tier"
+notepad .env</code></pre>
+
+        <p><strong>Add these lines:</strong></p>
+
+        <pre><code># Odoo Integration
+ODOO_URL=http://localhost:8069
+ODOO_DB=odoo
+ODOO_USER=admin
+ODOO_PASSWORD=admin123
+ODOO_MCP_URL=http://localhost:3000</code></pre>
+
+        <h4>6.2 Update mcp.json</h4>
+
+        <pre><code>notepad mcp.json</code></pre>
+
+        <p><strong>Add Odoo MCP server:</strong></p>
+
+        <pre><code>{
+  "mcpServers": {
+    "odoo": {
+      "command": "node",
+      "args": ["C:\\Spec Kit Plus\\hackathon_00\\gold tier\\mcp-odoo-adv\\index.js"],
+      "env": {
+        "ODOO_URL": "http://localhost:8069",
+        "ODOO_DB": "odoo",
+        "ODOO_USER": "admin",
+        "ODOO_PASSWORD": "admin123"
+      }
+    }
+  }
+}</code></pre>
+
+        <hr>
+
+        <h2><span class="emoji">🔧</span> Troubleshooting</h2>
+
+        <h3><strong>Issue 1: PostgreSQL Not Starting</strong></h3>
+
+        <pre><code># Check service
+sc query postgresql-x64-15
+
+# Start service
+net start postgresql-x64-15
+
+# Check logs
+notepad "C:\Program Files\PostgreSQL\15\data\postgresql.log"</code></pre>
+
+        <h3><strong>Issue 2: Odoo Port Already in Use</strong></h3>
+
+        <pre><code># Check port usage
+netstat -ano | findstr :8069
+
+# Kill process
+taskkill /PID &lt;PID&gt; /F
+
+# Ya different port use karein:
+odoo --http-port=8070</code></pre>
+
+        <h3><strong>Issue 3: Database Connection Failed</strong></h3>
+
+        <pre><code># Verify credentials
+"C:\Program Files\PostgreSQL\15\bin\psql.exe" -U odoo -d odoo
+
+# Password: odoo123
+# Agar connect ho jaye to credentials correct hain ✅</code></pre>
+
+        <h3><strong>Issue 4: Odoo Not Starting</strong></h3>
+
+        <pre><code># Check logs
+notepad "C:\Odoo\odoo.log"
+
+# Run with debug mode
+odoo --db-filter=odoo --log-level=debug</code></pre>
+
+        <hr>
+
+        <h2><span class="emoji">📊</span> Verification Checklist</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Step</th>
+                    <th>Check</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>PostgreSQL Installed</td>
+                    <td><code>psql --version</code></td>
+                    <td>☐</td>
+                </tr>
+                <tr>
+                    <td>Database Created</td>
+                    <td>pgAdmin mein dikhai de</td>
+                    <td>☐</td>
+                </tr>
+                <tr>
+                    <td>Odoo Installed</td>
+                    <td><code>odoo --version</code></td>
+                    <td>☐</td>
+                </tr>
+                <tr>
+                    <td>Odoo Running</td>
+                    <td><a href="http://localhost:8069">localhost:8069</a></td>
+                    <td>☐</td>
+                </tr>
+                <tr>
+                    <td>MCP Server</td>
+                    <td><a href="http://localhost:3000">localhost:3000</a></td>
+                    <td>☐</td>
+                </tr>
+                <tr>
+                    <td>AI Employee Config</td>
+                    <td>.env updated</td>
+                    <td>☐</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <h2><span class="emoji">🚀</span> Quick Start Commands</h2>
+
+        <pre><code># 1. Start PostgreSQL (if not running)
+net start postgresql-x64-15
+
+# 2. Start Odoo
+odoo --db-filter=odoo
+
+# 3. Start Odoo MCP (separate terminal)
+cd "C:\Spec Kit Plus\hackathon_00\gold tier\mcp-odoo-adv"
+node index.js
+
+# 4. Start AI Employee (separate terminal)
+cd "C:\Spec Kit Plus\hackathon_00\gold tier"
+python scripts/orchestrator.py</code></pre>
+
+        <hr>
+
+        <h2><span class="emoji">📝</span> Important Paths</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Component</th>
+                    <th>Path</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>PostgreSQL</td>
+                    <td><code>C:\Program Files\PostgreSQL\15\</code></td>
+                </tr>
+                <tr>
+                    <td>Odoo</td>
+                    <td><code>C:\Odoo\</code></td>
+                </tr>
+                <tr>
+                    <td>Odoo Config</td>
+                    <td><code>C:\Odoo\odoo.conf</code></td>
+                </tr>
+                <tr>
+                    <td>Odoo Logs</td>
+                    <td><code>C:\Odoo\odoo.log</code></td>
+                </tr>
+                <tr>
+                    <td>MCP Server</td>
+                    <td><code>C:\Spec Kit Plus\hackathon_00\gold tier\mcp-odoo-adv\</code></td>
+                </tr>
+                <tr>
+                    <td>AI Employee</td>
+                    <td><code>C:\Spec Kit Plus\hackathon_00\gold tier\</code></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <h2><span class="emoji">🎯</span> Next Steps (After Odoo Installation)</h2>
+
+        <ol>
+            <li>✅ <strong>Odoo Install</strong> - Complete</li>
+            <li>⏳ <strong>Facebook/Instagram Integration</strong></li>
+            <li>⏳ <strong>Twitter/X Integration</strong></li>
+            <li>⏳ <strong>Full Integration Testing</strong></li>
+            <li>⏳ <strong>Gold Tier Verification</strong></li>
+        </ol>
+
+        <div class="footer">
+            <p><em>Last Updated: 2026-03-26</em><br>
+            <em>Version: 0.1.0</em></p>
+        </div>
+    </div>
+</body>
+</html>

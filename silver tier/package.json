@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "google-api-python-client": "^0.0.1",
+    "google-auth": "^0.0.1",
+    "playwright": "^1.58.2",
+    "python-dotenv": "^0.0.1-security"
+  }
+}

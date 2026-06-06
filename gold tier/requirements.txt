@@ -1,0 +1,77 @@
+# AI Employee - Python Dependencies (Silver Tier)
+# Install with: pip install -r requirements.txt
+
+# ===========================================
+# CORE DEPENDENCIES
+# ===========================================
+
+# Google API client for Gmail integration
+google-api-python-client>=2.100.0
+
+# Google authentication libraries
+google-auth>=2.23.0
+google-auth-oauthlib>=1.1.0
+google-auth-httplib2>=0.1.1
+
+# ===========================================
+# FILE SYSTEM WATCHING
+# ===========================================
+
+# File system events for watchers
+watchdog>=3.0.0
+
+# ===========================================
+# WEB AUTOMATION (For WhatsApp and LinkedIn)
+# ===========================================
+
+# Browser automation (WhatsApp watcher, LinkedIn automation)
+playwright>=1.40.0
+
+# Note: After installing playwright, run:
+# playwright install
+
+# ===========================================
+# UTILITIES
+# ===========================================
+
+# Environment variable management
+python-dotenv>=1.0.0
+
+# HTTP library for API calls
+requests>=2.31.0
+
+# ===========================================
+# DEVELOPMENT / TESTING
+# ===========================================
+
+# Testing framework
+pytest>=7.4.0
+
+# Type checking
+mypy>=1.7.0
+
+# Code formatting
+black>=23.12.0
+
+# Linting
+flake8>=7.0.0
+
+# ===========================================
+# OPTIONAL DEPENDENCIES
+# ===========================================
+
+# For advanced scheduling
+# schedule>=1.2.0
+
+# For database operations (future use)
+# sqlite3 (built-in)
+
+# For email sending (SMTP)
+# aiosmtplib>=3.0.0
+
+# ===========================================
+# PLATFORM-SPECIFIC
+# ===========================================
+
+# Windows-specific (if needed)
+# pywin32>=306; sys_platform == 'win32'

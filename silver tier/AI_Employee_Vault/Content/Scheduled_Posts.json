@@ -1,0 +1,32 @@
+[
+  {
+    "id": "post_001",
+    "content": "🚀 Excited to share that I just completed setting up my Silver Tier AI Employee!\n\nKey features implemented:\n✅ Gmail automation - Auto-triage and responses\n✅ WhatsApp monitoring - Never miss urgent messages\n✅ LinkedIn integration - Automated posting & engagement\n✅ Human-in-the-loop approvals - Safe & controlled\n\nThis is the future of autonomous work - AI handling routine tasks while humans focus on strategic decisions.\n\nWhat's your experience with AI automation? Share below! 👇\n\n#AIEmployee #Automation #Productivity #FutureOfWork #AI",
+    "hashtags": ["AIEmployee", "Automation", "Productivity", "FutureOfWork", "AI"],
+    "scheduled_datetime": "2026-03-26T09:00:00",
+    "status": "draft",
+    "posted": false,
+    "created_at": "2026-03-25T12:00:00",
+    "type": "project_announcement"
+  },
+  {
+    "id": "post_002",
+    "content": "💡 Quick tip for busy professionals:\n\nStop checking email every 5 minutes. Here's what works better:\n\n1️⃣ Batch process emails 2-3x per day\n2️⃣ Use filters to auto-categorize incoming mail\n3️⃣ Let AI handle initial triage and drafts\n4️⃣ Focus on high-priority items only\n\nI implemented this with my AI Employee and reclaimed 2+ hours daily!\n\nWhat's your best productivity hack?\n\n#ProductivityTips #TimeManagement #EmailManagement #WorkSmart",
+    "hashtags": ["ProductivityTips", "TimeManagement", "EmailManagement", "WorkSmart"],
+    "scheduled_datetime": "2026-03-28T09:00:00",
+    "status": "draft",
+    "posted": false,
+    "created_at": "2026-03-25T12:00:00",
+    "type": "industry_insight"
+  },
+  {
+    "id": "post_003",
+    "content": "🎯 Unpopular opinion: Most businesses don't need more tools - they need better automation.\n\nWe're drowning in SaaS subscriptions but still doing manual copy-paste work.\n\nThe real productivity gain comes from:\n→ Connecting existing tools\n→ Automating repetitive workflows\n→ Letting AI handle routine decisions\n\nYour tech stack should work FOR you, not create more work.\n\nAgree or disagree? Let's discuss!\n\n#BusinessAutomation #NoCode #AI #Efficiency #StartupLife",
+    "hashtags": ["BusinessAutomation", "NoCode", "AI", "Efficiency", "StartupLife"],
+    "scheduled_datetime": "2026-03-30T09:00:00",
+    "status": "draft",
+    "posted": false,
+    "created_at": "2026-03-25T12:00:00",
+    "type": "thought_leadership"
+  }
+]

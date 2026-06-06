@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Tier AI Employee - Real Anatomy Explained</title>
+    <style>
+        :root {
+            --primary: #714B67;
+            --secondary: #00A09D;
+            --dark: #2B3A4A;
+            --light: #F8F9FA;
+            --accent: #E85C3E;
+            --success: #28A745;
+            --warning: #FFC107;
+            --danger: #DC3545;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: #333;
+            line-height: 1.8;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, var(--primary), #4a3545);
+            color: white;
+            padding: 50px 30px;
+            text-align: center;
+            position: relative;
+        }
+        .header::after {
+            content: "";
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 30px solid transparent;
+            border-right: 30px solid transparent;
+            border-top: 20px solid white;
+        }
+        .header h1 { font-size: 2.8em; margin-bottom: 10px; }
+        .header p { font-size: 1.3em; opacity: 0.95; }
+        .toc {
+            background: var(--light);
+            padding: 40px 30px 30px 30px;
+            border-bottom: 3px solid var(--primary);
+        }
+        .toc h2 { color: var(--primary); margin-bottom: 20px; font-size: 1.8em; }
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .toc-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+        .toc-item a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .toc-item a:hover { color: var(--primary); }
+        .content { padding: 40px 30px; }
+        .section {
+            margin-bottom: 50px;
+            padding: 30px;
+            border-left: 6px solid var(--primary);
+            background: linear-gradient(to right, #fdf8fb, white);
+            border-radius: 0 12px 12px 0;
+        }
+        .section h2 {
+            color: var(--primary);
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--secondary);
+        }
+        .section h3 {
+            color: var(--dark);
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+        }
+        .analogy-box {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-left: 6px solid var(--success);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .analogy-box h4 {
+            color: var(--success);
+            margin-bottom: 12px;
+            font-size: 1.2em;
+        }
+        .error-box {
+            background: linear-gradient(135deg, #ffebee, #ffcdd2);
+            border-left: 6px solid var(--danger);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .error-box h4 { color: var(--danger); margin-bottom: 12px; }
+        .solution-box {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-left: 6px solid #2196F3;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .solution-box h4 { color: #2196F3; margin-bottom: 12px; }
+        .info-box {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border-left: 6px solid var(--warning);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .info-box h4 { color: #F57C00; margin-bottom: 12px; }
+        .component-card {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 4px solid var(--primary);
+        }
+        .component-card h4 {
+            color: var(--primary);
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-size: 1.1em;
+        }
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        tr:hover { background: #f8f5f7; }
+        code {
+            background: #2D2D2D;
+            color: #F8F8F2;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+        .code-block {
+            background: #2D2D2D;
+            color: #F8F8F2;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+        .code-block .comment { color: #6A9955; }
+        .code-block .keyword { color: #569CD6; }
+        .step {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .step-number {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .diagram {
+            background: white;
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .flow-arrow {
+            color: var(--secondary);
+            font-size: 2em;
+            margin: 0 15px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        .badge-success { background: var(--success); color: white; }
+        .badge-warning { background: var(--warning); color: #333; }
+        .badge-danger { background: var(--danger); color: white; }
+        .badge-primary { background: var(--primary); color: white; }
+        .checklist { list-style: none; }
+        .checklist li {
+            padding: 12px 15px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .checklist li::before {
+            content: "☐ ";
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+        .emoji { font-size: 1.3em; }
+        .highlight {
+            background: #fff9c4;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><span class="emoji">🧠</span> Full Time Equivalent AI Employee</h1>
+            <h2>Real Anatomy - Har Component Ki Haqeeqat</h2>
+            <p style="margin-top: 15px; font-size: 1em; opacity: 0.9;">Sab kuch easy Roman Urdu mein samjhaya gaya hai</p>
+        </div>
+
+        <div class="toc">
+            <h2><span class="emoji">📑</span> Table of Contents</h2>
+            <div class="toc-grid">
+                <div class="toc-item"><a href="#intro">1. Yeh Project Hai Kya?</a></div>
+                <div class="toc-item"><a href="#odoo">2. Odoo Kya Hai?</a></div>
+                <div class="toc-item"><a href="#obsidian">3. Obsidian Kya Hai?</a></div>
+                <div class="toc-item"><a href="#vault">4. Vault Kya Hai?</a></div>
+                <div class="toc-item"><a href="#mcp">5. MCP Server Kya Hai?</a></div>
+                <div class="toc-item"><a href="#watcher">6. Watcher Kya Hai?</a></div>
+                <div class="toc-item"><a href="#orchestrator">7. Orchestrator Kya Hai?</a></div>
+                <div class="toc-item"><a href="#ai">8. AI Employee Kya Hai?</a></div>
+                <div class="toc-item"><a href="#gmail">9. Gmail Watcher Kya Hai?</a></div>
+                <div class="toc-item"><a href="#linkedin">10. LinkedIn Automation</a></div>
+                <div class="toc-item"><a href="#flow">11. Sab Kaise Kaam Karta Hai?</a></div>
+                <div class="toc-item"><a href="#terms">12. Mushkil Words Ki Meanings</a></div>
+                <div class="toc-item"><a href="#checklist">13. Setup Checklist</a></div>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- INTRODUCTION -->
+            <div class="section" id="intro">
+                <h2><span class="emoji">🎯</span> 1. Yeh Project Hai Kya?</h2>
+
+                <div class="analogy-box">
+                    <h4><span class="emoji">💡</span> Simple Analogy: Ek Office Ka Sochein</h4>
+                    <p>Agar aapke paas ek <strong>office</strong> hai, to aapko kya chahiye?</p>
+                    <ul style="margin: 15px 0 0 20px;">
+                        <li>✅ Ek <strong>employee</strong> jo kaam kare (AI Employee)</li>
+                        <li>✅ Ek <strong>accounting system</strong> jo hisaab rakhe (Odoo)</li>
+                        <li>✅ Ek <strong>notebook</strong> jisme sab notes hon (Obsidian Vault)</li>
+                        <li>✅ Ek <strong>receptionist</strong> jo emails check kare (Gmail Watcher)</li>
+                        <li>✅ Ek <strong>social media manager</strong> jo posts dale (LinkedIn Automation)</li>
+                        <li>✅ Ek <strong>manager</strong> jo sabko coordinate kare (Orchestrator)</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Yeh project in sab ko ek jagah lata hai - ek "AI Employee" jo almost sab kuch khud karega!</strong></p>
+                </div>
+
+                <div class="info-box">
+                    <h4><span class="emoji">📋</span> Project Ka Maqsad:</h4>
+                    <p>Ek <strong>autonomous AI employee</strong> banana jo:</p>
+                    <ul style="margin: 15px 0 0 20px;">
+                        <li>📧 Emails check kare aur unka jawab de</li>
+                        <li>💰 Invoices create kare (Odoo mein)</li>
+                        <li>📊 Accounting track kare</li>
+                        <li>💼 LinkedIn par posts aur engagement kare</li>
+                        <li>📝 Obsidian mein notes aur plans banaye</li>
+                        <li>🤔 Khud decide kare ke kya karna hai (autonomous)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ODOO -->
+            <div class="section" id="odoo">
+                <h2><span class="emoji">🏢</span> 2. Odoo Kya Hai?</h2>
+
+                <div class="component-card">
+                    <h4><span class="emoji">📦</span> Definition:</h4>
+                    <p><strong>Odoo</strong> ek <span class="highlight">business management software</span> hai. Iska matlab hai ke yeh aapke business ke sab operations ek jagah manage karta hai.</p>
+                </div>
+
+                <div class="analogy-box">
+                    <h4><span class="emoji">🏪</span> Simple Example: Ek Dukaan</h4>
+                    <p>Agar aapke paas ek <strong>dukaan</strong> hai to aapko kya karna padta hai?</p>
+                    <ul style="margin: 15px 0 0 20px;">
+                        <li>💰 Customers ko <strong>bills/invoices</strong> deni hoti hain</li>
+                        <li>📦 <strong>Inventory</strong> track karni hoti hai (kitna maal hai)</li>
+                        <li>👥 <strong>Customers</strong> ka record rakhna hota hai</li>
+                        <li>💸 <strong>Expenses</strong> track karne hote hain (kitna kharcha hua)</li>
+                        <li>📊 <strong>Reports</strong> dekhne hote hain (kitna profit hua)</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Odoo yeh sab ek hi jagah karta hai!</strong> Alag alag software nahi chahiye.</p>
+                </div>
+
+                <h3>📊 Odoo Mein Kya Kya Hai?</h3>
+                <table>
+                    <tr>
+                        <th>Module</th>
+                        <th>Kaam</th>
+                        <th>Real Life Example</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Invoicing</strong></td>
+                        <td>Customers ko bills bhejna</td>
+                        <td>Aapne client ko bill diya ke "Aapne 5000 rupay dene hain"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Accounting</strong></td>
+                        <td>Paisa hisaab kitaab</td>
+                        <td>Kitaab mein likhna ke kitna aaya, kitna gaya</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Expenses</strong></td>
+                        <td>Kharcha track karna</td>
+                        <td>Internet bill, electricity bill, software subscription - sab note karna</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Contacts</strong></td>
+                        <td>Customer/Vendor database</td>
+                        <td>Sab customers aur vendors ka naam, phone, email ek jagah</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sales</strong></td>
+                        <td>Sales orders manage karna</td>
+                        <td>Customer ne order diya → Order process hua → Bill bana</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Purchase</strong></td>
+                        <td>Vendor se khareedna</td>
+                        <td>Aapne supplier se maal order kiya, uska bill track kiya</td>
+                    </tr>
+                </table>
+
+                <div class="info-box">
+                    <h4><span class="emoji">⚠️</span> Important: Local vs Cloud</h4>
+                    <p>Odoo <strong>do tarah</strong> ka hota hai:</p>
+                    <ul style="margin: 15px 0 0 20px;">
+                        <li><strong>🖥️ Local Odoo:</strong> Aapke computer pe installed (FREE) - MCP server isi se connect hota hai</li>
+                        <li><strong>☁️ Cloud Odoo:</strong> Internet pe Odoo.com par (PAID) - Sirf manual access ke liye</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><span class="badge badge-success">AI Employee ke liye LOCAL ODOO use hota hai</span></p>
+                </div>
+            </div>
+
+            <!-- OBSIDIAN -->
+            <div class="section" id="obsidian">
+                <h2><span class="emoji">📓</span> 3. Obsidian Kya Hai?</h2>
+
+                <div class="component-card">
+                    <h4><span class="emoji">📝</span> Definition:</h4>
+                    <p><strong>Obsidian</strong> ek <span class="highlight">note-taking app</span> hai. Yeh aapke computer pe <strong>text files</strong> (Markdown format mein) store karta hai.</p>
+                </div>
+
+                <div class="analogy-box">
+                    <h4><span class="emoji">📖</span> Simple Example: Ek Dairy/Notebook</h4>
+                    <p>Obsidian ko ek <strong>digital diary</strong> samjhein:</p>
+                    <ul style="margin: 15px 0 0 20px;">
+                        <li>📝 Aap likhte hain notes (Markdown files)</li>
+                        <li>🔗 Notes ko ek doosre se <strong>link</strong> kar sakte hain</li>
+                        <li>📂 Folders mein organize kar sakte hain</li>
+                        <li>🔍 Search kar sakte hain koi bhi note</li>
+                        <li>💾 Sab files <strong>aapke computer</strong> pe hain (cloud nahi)</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>AI Employee is diary ko padh aur likh sakta hai!</strong></p>
+                </div>
+
+                <h3>🔧 Obsidian Features:</h3>
+                <table>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Matlab</th>
+                        <th>Kaam</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Vault</strong></td>
+                        <td>Ek folder jisme sab notes hain</td>
+                        <td>Aapka pura "knowledge base" ek jagah</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Markdown Files</strong></td>
+                        <td>.md text files</td>
+                        <td>Simple text files jo kisi bhi editor mein open ho jati hain</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Links</strong></td>
+                        <td>Ek note se doosre note ka link</td>
+                        <td>Notes ko interconnect karna</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Graph View</strong></td>
+                        <td>Sab notes ka network dikhata hai</td>
+                        <td>Visual map of your knowledge</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Plugins</strong></td>
+                        <td>Extra features add karne ke liye</td>
+                        <td>Calendar, Kanban, Templates, etc.</td>
+                    </tr>
+                </table>
+
+                <div class="solution-box">
+                    <h4><span class="emoji">🤖</span> AI Employee + Obsidian:</h4>
+                    <p>AI Employee Obsidian vault ko <strong>read</strong> aur <strong>write</strong> kar sakta hai:</p>
+                    <ul style="margin: 15px 0 0 20px;">
+                        <li>📖 Purane plans padhta hai</li>
+                        <li>✍️ Naye plans likhta hai</li>
+                        <li>📊 Status updates karta hai</li>
+                        <li>🎯 Goals track karta hai</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- VAULT -->
+            <div class="section" id="vault">
+                <h2><span class="emoji">🗄️</span> 4. Vault Kya Hai?</h2>
+
+                <div class="component-card">
+                    <h4><span class="emoji">📦</span> Definition:</h4>
+                    <p><strong>Vault</strong> ek <span class="highlight">folder</span> hai jisme Obsidian ki <strong>saari Markdown files</strong> hoti hain. Yeh aapka "knowledge base" hai.</p>
+                </div>
+
+                <div class="analogy-box">
+                    <h4><span class="emoji">🗂️</span> Simple Example: Ek File Cabinet</h4>
+                    <p>Vault ko ek <strong>file cabinet</strong> samjhein:</p>
+                    <ul style="margin: 15px 0 0 20px;">
+                        <li>📁 <strong>Folders</strong> = Alag alag drawers</li>
+                        <li>📄 <strong>Files</strong> = Papers jo drawers mein hain</li>
+                        <li>🔖 <strong>Links</strong> = Papers ke beech references</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Aapka vault is project mein yahan hai:</strong></p>
+                    <div class="code-block">C:\Spec Kit Plus\hackathon_00\gold tier\AI_Employee_Vault</div>
+                </div>
+
+                <h3>📂 Vault Ka Structure:</h3>
+                <div class="code-block">
+AI_Employee_Vault/
+├── Content/              <span class="comment"># Main content files</span>
+│   ├── Business_Goals.md
+│   ├── Plans/            <span class="comment"># AI ke banaye hue plans</span>
+│   └── Scheduled_Posts.json
+├── Templates/            <span class="comment"># Pre-made templates</span>
+├── Inbox/                <span class="comment"># New items jo process hone hain</span>
+└── Archive/              <span class="comment"># Purana/completed content</span>
+                </div>
+
+                <div class="info-box">
+                    <h4><span class="emoji">🔐</span> Vault Ki Importance:</h4>
+                    <p>Vault mein aapka <strong>saara knowledge</strong> hai:</p>
+                    <ul style="margin: 15px 0 0 20px;">
+                        <li>💼 Business goals</li>
+                        <li>📋 Action plans</li>
+                        <li>📊 Meeting notes</li>
+                        <li>📅 Schedules</li>
+                        <li>💡 Ideas aur strategies</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>AI Employee isi vault ko use karta hai kaam karne ke liye!</strong></p>
+                </div>
+            </div>
+
+            <!-- MCP SERVER -->
+            <div class="section" id="mcp">
+                <h2><span class="emoji">🌉</span> 5. MCP Server Kya Hai?</h2>
+
+                <div class="component-card">
+                    <h4><span class="emoji">🔗</span> Definition:</h4>
+                    <p><strong>MCP</strong> = <span class="highlight">Model Context Protocol</span>. Yeh ek <strong>bridge</strong> (pul) hai jo <strong>AI ko Odoo se connect</strong> karta hai.</p>
+                </div>
+
+                <div class="analogy-box">
+                    <h4><span class="emoji">🌉</span> Simple Example: Ek Translator/Pul</h4>
+                    <p>Sochein:</p>
+                    <ul style="margin: 15px 0 0 20px;">
+                        <li>🤖 <strong>AI Employee</strong> English/Urdu mein baat karta hai</li>
+                        <li>🏢 <strong>Odoo</strong> database ki language mein baat karta hai</li>
+                        <li>🌉 <strong>MCP Server</strong> dono ke beech <strong>translator</strong> hai!</li>
+                    </ul>
+                    <p style="margin-top: 15px;">
+                        <strong>Without MCP:</strong> AI ❌ Odoo se directly baat nahi kar sakta<br>
+                        <strong>With MCP:</strong> AI ✅ MCP se baat kare → MCP Odoo se baat kare → Kaam ho jaye!
+                    </p>
+                </div>
+
+                <h3>🔄 MCP Kaise Kaam Karta Hai?</h3>
+                <div class="diagram">
+                    <div style="display: inline-flex; align-items: center; gap: 20px; flex-wrap: wrap; justify-content: center;">
+                        <div style="background: #e3f2fd; padding: 20px; border-radius: 12px; min-width: 150px;">
+                            <strong>🤖 AI Employee</strong><br>
+                            <small>"Create an invoice"</small>
+                        </div>
+                        <span class="flow-arrow">→</span>
+                        <div style="background: #fff3e0; padding: 20px; border-radius: 12px; min-width: 150px;">
+                            <strong>🌉 MCP Server</strong><br>
+                            <small>Translates to Odoo API</small>
+                        </div>
+                        <span class="flow-arrow">→</span>
+                        <div style="background: #e8f5e9; padding: 20px; border-radius: 12px; min-width: 150px;">
+                            <strong>🏢 Odoo</strong><br>
+                            <small>Creates invoice</small>
+                        </div>
+                        <span class="flow-arrow">→</span>
+                        <div style="background: #f3e5f5; padding: 20px; border-radius: 12px; min-width: 150px;">
+                            <strong>🌉 MCP Server</strong><br>
+                            <small>Returns result</small>
+                        </div>
+                        <span class="flow-arrow">→</span>
+                        <div style="background: #e3f2fd; padding: 20px; border-radius: 12px; min-width: 150px;">
+                            <strong>🤖 AI Employee</strong><br>
+                            <small>"Invoice created!"</small>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>📊 MCP Server Details:</h3>
+                <table>
+                    <tr>
+                        <th>Property</th>
+                        <th>Value</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Type</strong></td>
+                        <td>Python-based server (FastMCP)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Port</strong></td>
+                        <td>3000 (SSE transport)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Connects To</strong></td>
+                        <td>Odoo at http://localhost:8069</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Can Do</strong></td>
+                        <td>Create/read invoices, customers, expenses, etc.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Command</strong></td>
+                        <td><code>python -X utf8 run_server_sse.py</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Location</strong></td>
+                        <td><code>C:\Spec Kit Plus\hackathon_00\gold tier\mcp-odoo-adv</code></td>
+                    </tr>
+                </table>
+
+                <div class="error-box">
+                    <h4><span class="emoji">⚠️</span> Important Notes:</h4>
+                    <ul style="margin: 15px 0 0 20px;">
+                        <li>MCP server sirf <strong>Local Odoo</strong> se connect kar sakta hai (Cloud Odoo nahi)</li>
+                        <li>MCP server ko <strong>alag CMD window</strong> mein chalana padta hai</li>
+                        <li>Odoo bhi <strong>pehle se running</strong> hona chahiye</li>
+                        <li>MCP server band mat karein jab tak AI Employee kaam kar raha ho</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- WATCHER -->
+            <div class="section" id="watcher">
+                <h2><span class="emoji">👀</span> 6. Watcher Kya Hai?</h2>
+
+                <div class="component-card">
+                    <h4><span class="emoji">🔍</span> Definition:</h4>
+                    <p><strong>Watcher</strong> ek <span class="highlight">background process</span> hai jo <strong>continuously monitor</strong> karta hai - jaise ek security guard jo har waqt dekhta rahe.</p>
+                </div>
+
+                <div class="analogy-box">
+                    <h4><span class="emoji">👮</span> Simple Example: Ek Security Guard</h4>
+                    <p>Watcher ko ek <strong>security guard</strong> samjhein:</p>
+                    <ul style="margin: 15px 0 0 20px;">
+                        <li>👀 Har waqt <strong>dekhta</strong> hai ke koi naya email aya?</li>
+                        <li>📂 Har waqt <strong>check</strong> karta hai ke koi new file aai?</li>
+                        <li>⏰ Har waqt <strong>wait</strong> karta hai ke koi trigger ho?</li>
+                        <li>📢 Jab kuch naya mile to <strong>alert</strong> karta hai (AI Employee ko batata hai)</li>
+                    </ul>
+                </div>
+
+                <h3>📋 Project Mein Watchers:</h3>
+                <table>
+                    <tr>
+                        <th>Watcher</th>
+                        <th>Kya Monitor Karta Hai</th>
+                        <th>Kya Karta Hai</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Gmail Watcher</strong></td>
+                        <td>Naye emails</td>
+                        <td>Email check kare, categorize kare, AI ko bataye</td>
+                    </tr>
+                    <tr>
+                        <td><strong>File Watcher</strong></td>
+                        <td>Vault mein new/changed files</td>
+                        <td>Nayi file aai to AI ko process karne ke liye bheje</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Schedule Watcher</strong></td>
+                        <td>Time-based triggers</td>
+                        <td>Agar koi scheduled task hai to time pe execute kare</td>
+                    </tr>
+                </table>
+
+                <div class="solution-box">
+                    <h4><span class="emoji">🔄</span> Watcher Ka Workflow:</h4>
+                    <p>Example - Gmail Watcher:</p>
+                    <ol style="margin: 15px 0 0 20px;">
+                        <li>Watcher har <strong>2 minute</strong> mein Gmail check karta hai</li>
+                        <li>Naya email aaya? → <strong>Read</strong> kare</li>
+                        <li>Email ko <strong>analyze</strong> kare (spam? important? invoice?)</li>
+                        <li>AI Employee ko <strong>bataye</strong> ke "Naya email aya hai"</li>
+                        <li>AI Employee decide kare: <strong>reply karna hai? forward karna hai?</strong></li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- ORCHESTRATOR -->
+            <div class="section" id="orchestrator">
+                <h2><span class="emoji">🎼</span> 7. Orchestrator Kya Hai?</h2>
+
+                <div class="component-card">
+                    <h4><span class="emoji">🎭</span> Definition:</h4>
+                    <p><strong>Orchestrator</strong> ek <span class="highlight">manager</span> hai jo <strong>sabko coordinate</strong> karta hai. Yeh decide karta hai ke <strong>kya kaam kab karna hai</strong>.</p>
+                </div>
+
+                <div class="analogy-box">
+                    <h4><span class="emoji">🎼</span> Simple Example: Ek Orchestra Conductor</h4>
+                    <p>Orchestrator ko ek <strong>music conductor</strong> samjhein:</p>
+                    <ul style="margin: 15px 0 0 20px;">
+                        <li>🎻 Violin player ko bataye: "Ab tum bajao"</li>
+                        <li>🎹 Piano player ko bataye: "Ab tum"</li>
+                        <li>🥁 Drummer ko bataye: "Ab tumhare baari"</li>
+                        <li>🎼 Sab ko <strong>sync</strong> mein chalaye</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>AI Employee mein:</strong></p>
+                    <ul style="margin: 15px 0 0 20px;">
+                        <li>📧 Gmail ko bataye: "Check emails"</li>
+                        <li>🏢 Odoo ko bataye: "Create invoice"</li>
+                        <li>💼 LinkedIn ko bataye: "Post karo"</li>
+                        <li>📝 Obsidian ko bataye: "Note likho"</li>
+                    </ul>
+                </div>
+
+                <div class="diagram">
+                    <div style="text-align: left; display: inline-block;">
+                        <div style="background: var(--primary); color: white; padding: 20px; border-radius: 12px; margin-bottom: 20px; text-align: center;">
+                            <strong>🎼 Orchestrator (Manager)</strong>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+                            <div style="background: #e3f2fd; padding: 15px; border-radius: 8px; text-align: center;">
+                                <strong>📧 Gmail</strong><br><small>Check emails</small>
+                            </div>
+                            <div style="background: #e8f5e9; padding: 15px; border-radius: 8px; text-align: center;">
+                                <strong>🏢 Odoo</strong><br><small>Accounting</small>
+                            </div>
+                            <div style="background: #fff3e0; padding: 15px; border-radius: 8px; text-align: center;">
+                                <strong>💼 LinkedIn</strong><br><small>Posts</small>
+                            </div>
+                            <div style="background: #f3e5f5; padding: 15px; border-radius: 8px; text-align: center;">
+                                <strong>📝 Obsidian</strong><br><small>Notes</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI EMPLOYEE -->
+            <div class="section" id="ai">
+                <h2><span class="emoji">🤖</span> 8. AI Employee Kya Hai?</h2>
+
+                <div class="component-card">
+                    <h4><span class="emoji">🧠</span> Definition:</h4>
+                    <p><strong>AI Employee</strong> ek <span class="highlight">autonomous AI agent</span> hai jo aapke liye <strong>kaam karta hai</strong>. Yeh sochta hai, decide karta hai, aur execute karta hai.</p>
+                </div>
+
+                <div class="analogy-box">
+                    <h4><span class="emoji">👨‍💼</span> Simple Example: Ek Smart Employee</h4>
+                    <p>AI Employee ek <strong>intelligent employee</strong> hai jo:</p>
+                    <ul style="margin: 15px 0 0 20px;">
+                        <li>🧠 <strong>Sochta</strong> hai: "Ab kya karna chahiye?"</li>
+                        <li>📖 <strong>Padhta</strong> hai: Vault se context le</li>
+                        <li>🎯 <strong>Decide</strong> karta hai: "Yeh kaam abhi karna hai"</li>
+                        <li>🛠️ <strong>Execute</strong> karta hai: Email bhejo, invoice banao, post karo</li>
+                        <li>📝 <strong>Record</strong> karta hai: "Maine yeh kiya" - vault mein likho</li>
+                        <li>🔄 <strong>Repeat</strong> karta hai: Har 30 second mein check kare</li>
+                    </ul>
+                </div>
+
+                <h3>🤔 AI Employee Ka "Brain" (Ralph Wiggum Pattern):</h3>
+                <div class="code-block">
+<span class="comment"># Simplified logic:</span>
+while True:
+    1. Vault se context padho  <span class="comment"># Kya chal raha hai?</span>
+    2. Gmail check karo          <span class="comment"># Koi naya email?</span>
+    3. Odoo check karo           <span class="comment"># Koi pending invoice?</span>
+    4. Decide karo               <span class="comment"># Ab kya karna hai?</span>
+    5. Execute karo              <span class="comment"># Email bhejo, invoice banao, etc.</span>
+    6. Vault mein likho          <span class="comment"># Record ke maine kya kiya</span>
+    7. 30 second wait karo       <span class="comment"># Phir se repeat</span>
+                </div>
+
+                <div class="info-box">
+                    <h4><span class="emoji">💡</span> Key Concept: Autonomous</h4>
+                    <p>"Autonomous" ka matlab hai <strong>khud se kaam karna</strong>:</p>
+                    <ul style="margin: 15px 0 0 20px;">
+                        <li>❌ Aapko har baar command nahi deni</li>
+                        <li>✅ AI khud decide karta hai ke kya karna hai</li>
+                        <li>✅ AI khud context samajhta hai</li>
+                        <li>✅ AI khud kaam execute karta hai</li>
+                        <li>✅ AI khud record karta hai</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- GMAIL WATCHER -->
+            <div class="section" id="gmail">
+                <h2><span class="emoji">📧</span> 9. Gmail Watcher Kya Hai?</h2>
+
+                <div class="component-card">
+                    <h4><span class="emoji">📬</span> Definition:</h4>
+                    <p><strong>Gmail Watcher</strong> ek script hai jo <strong>aapke Gmail account ko monitor</strong> karta hai aur naye emails ko <strong>AI Employee ko batata</strong> hai.</p>
+                </div>
+
+                <div class="analogy-box">
+                    <h4><span class="emoji">📬</span> Simple Example: Ek Personal Secretary</h4>
+                    <p>Secretary ka kaam:</p>
+                    <ul style="margin: 15px 0 0 20px;">
+                        <li>📥 Har 2 minute mein inbox check kare</li>
+                        <li>🔍 Naye emails padhe</li>
+                        <li>📋 Categorize kare: Important? Spam? Invoice?</li>
+                        <li>📢 AI Employee ko bataye: "Naya email aya!"</li>
+                        <li>🤖 AI decide kare: Reply karna hai? Forward karna hai?</li>
+                    </ul>
+                </div>
+
+                <h3>🔧 Gmail Watcher Setup:</h3>
+                <table>
+                    <tr>
+                        <th>Step</th>
+                        <th>What</th>
+                        <th>Why</th>
+                    </tr>
+                    <tr>
+                        <td><strong>1. Google Cloud Project</strong></td>
+                        <td>Google Cloud Console mein project banao</td>
+                        <td>Gmail API access ke liye</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Enable Gmail API</strong></td>
+                        <td>Gmail API enable karo</td>
+                        <td>Taake programmatic access ho</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Download credentials.json</strong></td>
+                        <td>OAuth credentials download karo</td>
+                        <td>Authentication ke liye</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4. First Run</strong></td>
+                        <td>Script run karo, browser mein login karo</td>
+                        <td>OAuth permission grant karo</td>
+                    </tr>
+                    <tr>
+                        <td><strong>5. Token Saved</strong></td>
+                        <td>Token file save ho jata hai</td>
+                        <td>Ab baar baar login nahi karna</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- LINKEDIN AUTOMATION -->
+            <div class="section" id="linkedin">
+                <h2><span class="emoji">💼</span> 10. LinkedIn Automation Kya Hai?</h2>
+
+                <div class="component-card">
+                    <h4><span class="emoji">🤖</span> Definition:</h4>
+                    <p><strong>LinkedIn Automation</strong> ek script hai jo <strong>LinkedIn par automatic posts, likes, aur comments</strong> kar sakta hai - bilkul jaise koi human user kar raha ho.</p>
+                </div>
+
+                <div class="analogy-box">
+                    <h4><span class="emoji">📱</span> Simple Example: Ek Social Media Manager</h4>
+                    <p>Manager ka kaam:</p>
+                    <ul style="margin: 15px 0 0 20px;">
+                        <li>📝 Scheduled posts publish kare</li>
+                        <li>👍 Relevant posts par like kare</li>
+                        <li>💬 Comments kare (meaningful)</li>
+                        <li>🤝 Connection requests bheje/accept kare</li>
+                        <li>📊 Engagement track kare</li>
+                    </ul>
+                </div>
+
+                <div class="error-box">
+                    <h4><span class="emoji">⚠️</span> Warning: LinkedIn Guidelines</h4>
+                    <p>LinkedIn automation mein <strong>limits</strong> hain:</p>
+                    <ul style="margin: 15px 0 0 20px;">
+                        <li>❌ Din mein 100 posts mat karo (spam lagega)</li>
+                        <li>❌ Din mein 500 likes mat karo (bot lagega)</li>
+                        <li>✅ Limits follow karo: Max 2 posts, 50 likes, 20 comments per day</li>
+                        <li>✅ Human-like behavior maintain karo</li>
+                        <li>❌ LinkedIn account ban ho sakta hai agar limits cross karein</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- COMPLETE FLOW -->
+            <div class="section" id="flow">
+                <h2><span class="emoji">🔄</span> 11. Sab Kaise Kaam Karta Hai? (Complete Flow)</h2>
+
+                <h3>🎬 Ek Din Ka Scenario:</h3>
+
+                <div class="step">
+                    <p><span class="step-number">1</span> <strong>Subah 9:00 AM - AI Employee Start Hota Hai</strong></p>
+                    <div class="code-block">Orchestrator start → Sab watchers activate hote hain</div>
+                </div>
+
+                <div class="step">
+                    <p><span class="step-number">2</span> <strong>9:01 AM - Gmail Check</strong></p>
+                    <div class="code-block">Gmail Watcher → 3 naye emails mile:
+  - Email 1: Client ne invoice request ki
+  - Email 2: Vendor ne bill bheja
+  - Email 3: Newsletter (ignore karo)</div>
+                </div>
+
+                <div class="step">
+                    <p><span class="step-number">3</span> <strong>9:02 AM - AI Decision Leta Hai</strong></p>
+                    <div class="code-block">AI Employee sochta hai:
+  - Email 1 (Client): "Invoice banana hai" → Odoo MCP se connect → Invoice create
+  - Email 2 (Vendor): "Bill record karna hai" → Odoo MCP se connect → Expense create
+  - Email 3: Newsletter → Ignore</div>
+                </div>
+
+                <div class="step">
+                    <p><span class="step-number">4</span> <strong>9:05 AM - LinkedIn Post Time</strong></p>
+                    <div class="code-block">Schedule Watcher → "LinkedIn post ka time hai"
+  → Vault se scheduled post padho
+  → LinkedIn automation se post publish karo</div>
+                </div>
+
+                <div class="step">
+                    <p><span class="step-number">5</span> <strong>9:06 AM - Record Keeping</strong></p>
+                    <div class="code-block">AI Employee → Vault mein likhta hai:
+  "Maine invoice #INV-001 banayi
+   Maine expense record kiya
+   Maine LinkedIn post publish ki"</div>
+                </div>
+
+                <div class="step">
+                    <p><span class="step-number">6</span> <strong>9:07 AM - Wait & Repeat</strong></p>
+                    <div class="code-block">30 second wait → Phir se check → Loop continue</div>
+                </div>
+
+                <div class="diagram">
+                    <h3 style="margin-bottom: 20px; color: var(--primary);">Complete System Architecture</h3>
+                    <div style="display: inline-flex; flex-direction: column; gap: 20px; align-items: center;">
+                        <div style="background: var(--primary); color: white; padding: 25px; border-radius: 12px; text-align: center; min-width: 300px;">
+                            <strong style="font-size: 1.3em;">🧠 AI Employee (Brain)</strong><br>
+                            <small>Orchestrator + Ralph Wiggum Loop</small>
+                        </div>
+                        <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+                            <div style="background: #e3f2fd; padding: 20px; border-radius: 10px; text-align: center; min-width: 120px;">
+                                <strong>📧 Gmail</strong><br><small>Watcher</small>
+                            </div>
+                            <div style="background: #e8f5e9; padding: 20px; border-radius: 10px; text-align: center; min-width: 120px;">
+                                <strong>🏢 Odoo</strong><br><small>Via MCP</small>
+                            </div>
+                            <div style="background: #fff3e0; padding: 20px; border-radius: 10px; text-align: center; min-width: 120px;">
+                                <strong>💼 LinkedIn</strong><br><small>Automation</small>
+                            </div>
+                            <div style="background: #f3e5f5; padding: 20px; border-radius: 10px; text-align: center; min-width: 120px;">
+                                <strong>📝 Obsidian</strong><br><small>Vault</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DIFFICULT TERMS -->
+            <div class="section" id="terms">
+                <h2><span class="emoji">📖</span> 12. Mushkil Words Ki Meanings</h2>
+
+                <table>
+                    <tr>
+                        <th>Word</th>
+                        <th>Meaning (Roman Urdu)</th>
+                        <th>Simple Example</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Autonomous</strong></td>
+                        <td>Khud se kaam karne wala</td>
+                        <td>AI bina aapke command ke khud decide kare</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Orchestrate</strong></td>
+                        <td>Sabko coordinate karna</td>
+                        <td>Manager jo sabko bataye ke kya karna hai</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Watch/Triage</strong></td>
+                        <td>Monitor karna + categorize karna</td>
+                        <td>Email aaya → padha → decide kiya ke important hai ya nahi</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Trigger</strong></td>
+                        <td>Kuch aisa jo action start kare</td>
+                        <td>Naya email aaya → "trigger" → AI ko pata chala</td>
+                    </tr>
+                    <tr>
+                        <td><strong>JSON-RPC</strong></td>
+                        <td>Do programs ki baat cheet ka tarika</td>
+                        <td>AI Odoo se baat kare ek specific language mein</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SSE</strong></td>
+                        <td>Server-Sent Events - real-time data</td>
+                        <td>MCP server se live connection (jaise WhatsApp message)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Virtual Env</strong></td>
+                        <td>Isolated Python environment</td>
+                        <td>Project ka alag Python jisme sirf usi ke packages hain</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dependencies</strong></td>
+                        <td>Doosri libraries jo chahiye</td>
+                        <td>Project chalane ke liye aur packages chahiye</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Endpoint</strong></td>
+                        <td>API ka URL/address</td>
+                        <td>http://localhost:8069/jsonrpc = Odoo ka endpoint</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Authentication</strong></td>
+                        <td>Login/permission process</td>
+                        <td>Username + password daal ke access lena</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Draft vs Posted</strong></td>
+                        <td>Draft = abhi finalize nahi hua</td>
+                        <td>Invoice draft hai → AI ne banayi → Aapne approve ki → Posted</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Token (OAuth)</strong></td>
+                        <td>Ek digital "key" jo permission deti hai</td>
+                        <td>Ek baar login karo → token save ho → baar baar login nahi karna</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Batch Execute</strong></td>
+                        <td>Ek saath multiple kaam karna</td>
+                        <td>5 invoices ek saath banao</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Model Context</strong></td>
+                        <td>AI ko context dena ke kya chal raha hai</td>
+                        <td>AI ko batana ke "yeh client hai, yeh uska project hai"</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- CHECKLIST -->
+            <div class="section" id="checklist">
+                <h2><span class="emoji">✅</span> 13. Complete Setup Checklist</h2>
+
+                <h3>🔧 Already Done ✅:</h3>
+                <ul class="checklist">
+                    <li>PostgreSQL installed and running</li>
+                    <li>Odoo Community 19 installed</li>
+                    <li>Database created with demo data</li>
+                    <li>Accounting module activated</li>
+                    <li>MCP server cloned and configured</li>
+                    <li>MCP server running on port 3000</li>
+                    <li>All .env files configured</li>
+                    <li>mcp.json updated with Odoo config</li>
+                </ul>
+
+                <h3>⏳ Next Steps:</h3>
+                <ul class="checklist">
+                    <li>Open vault in Obsidian</li>
+                    <li>Configure Gmail Watcher (credentials.json setup)</li>
+                    <li>Setup LinkedIn automation (Playwright install)</li>
+                    <li>Test AI Employee with simple task</li>
+                    <li>Create test invoice via MCP</li>
+                    <li>Verify end-to-end flow</li>
+                </ul>
+
+                <div class="solution-box">
+                    <h4><span class="emoji">🎉</span> Congratulations!</h4>
+                    <p>Aapne FTEs AI Employee ka <strong>core setup complete</strong> kar liya hai! Ab bas integrations test karni hain aur AI Employee ko autonomous banana hai.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>Full Time Equivalent AI Employee - Real Anatomy Guide</strong></p>
+            <p>Har component ko easy Roman Urdu mein samjhaya gaya hai</p>
+            <p style="margin-top: 10px; font-size: 0.9em; opacity: 0.8;">Created By: Sana Farasat </p>
+        </div>
+    </div>
+</body>
+</html>

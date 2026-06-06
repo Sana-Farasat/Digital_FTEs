@@ -1,0 +1,96 @@
+# AI Employee .gitignore
+# Protect credentials, logs, and temporary files
+
+# ===========================================
+# CREDENTIALS & SECRETS (NEVER COMMIT)
+# ===========================================
+.env
+credentials.json
+token.json
+*.pem
+*.key
+secrets/
+
+# ===========================================
+# LOGS
+# ===========================================
+*.log
+logs/
+*.log.*
+
+# ===========================================
+# PYTHON
+# ===========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# ===========================================
+# OBSIDIAN
+# ===========================================
+.obsidian/
+.trash/
+
+# ===========================================
+# AI EMPLOYEE STATE (Don't sync between machines)
+# ===========================================
+.watcher_state.json
+.task_state.json
+.claude_prompt.md
+.ralph_prompt.md
+.claude_output.md
+
+# ===========================================
+# SYSTEM
+# ===========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===========================================
+# IDE
+# ===========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ===========================================
+# OPTIONAL: Vault content (if you want to keep private)
+# ===========================================
+# Uncomment to ignore all vault content
+# AI_Employee_Vault/Inbox/*
+# AI_Employee_Vault/Needs_Action/*
+# AI_Employee_Vault/Done/*
+# AI_Employee_Vault/Logs/*
+# AI_Employee_Vault/Accounting/*
+
+# ===========================================
+# KEEP: These vault files SHOULD be committed
+# ===========================================
+# !AI_Employee_Vault/Dashboard.md
+# !AI_Employee_Vault/Company_Handbook.md
+# !AI_Employee_Vault/Business_Goals.md
